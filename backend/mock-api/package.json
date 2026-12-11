@@ -1,0 +1,14 @@
+{
+  "name": "dokan-mock-api",
+  "version": "1.0.0",
+  "description": "Local JSON-file Express mock API supporting C1 (Dokan) for Days 43-47. NOT production security.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/server.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "license": "MIT"
+}

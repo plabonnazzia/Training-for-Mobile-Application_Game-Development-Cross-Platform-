@@ -88,3 +88,4 @@
 | 7 | `./scripts/verify.sh` (Phase 7 full run, 600s timeout) | **PASS (exit 0)** | **32/32 passed** (C0–C4 + 26 lesson demos + `backend/mock-api`), 0 issues |
 | 8 | `flutter build web --release --dart-define=USE_MOCK=true` (`apps/01-shop-app`, initial) | Fail / Timeout | Added `web/` via `flutter create . --platforms web`; default wasm dry-run timed out in 2GB container |
 | 8 | `flutter build web --no-wasm-dry-run --release --dart-define=USE_MOCK=true` (`apps/01-shop-app`) | **PASS (exit 0)** | Built `build/web/index.html` + `build/web/main.dart.js` (3.26 MB) in 38.1s |
+| 9 | `git tag -a v1.0.0` + `zip` / `git archive` packaging | **PASS (exit 0)** | Created local tag `v1.0.0`, `../flutter-mobile-app-50-days-with-git.zip`, and `../flutter-mobile-app-50-days-clean.zip` |

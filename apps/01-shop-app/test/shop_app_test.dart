@@ -120,5 +120,39 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Jamdani Tote Bag'), findsOneWidget);
     });
+
+    testWidgets(
+        'EditProductScreen validates all inputs and creates a new product',
+        (tester) async {
+      await tester.pumpWidget(const DokanApp());
+
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Manage Products'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.add));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Save Product'));
+      await tester.pump();
+      expect(find.text('Please enter a product title.'), findsOneWidget);
+      expect(find.text('Please enter a valid number.'), findsOneWidget);
+      expect(find.text('Please enter a description.'), findsOneWidget);
+      expect(find.text('Enter a valid http/https image URL.'), findsOneWidget);
+
+      final fields = find.byType(TextFormField);
+      await tester.enterText(fields.at(0), 'Nakshi Kantha');
+      await tester.enterText(fields.at(1), '2200');
+      await tester.enterText(fields.at(2), 'Hand-stitched traditional quilt.');
+      await tester.enterText(
+        fields.at(3),
+        'https://picsum.photos/seed/kantha/400/300',
+      );
+      await tester.tap(find.text('Save Product'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Nakshi Kantha'), findsOneWidget);
+    });
   });
 }

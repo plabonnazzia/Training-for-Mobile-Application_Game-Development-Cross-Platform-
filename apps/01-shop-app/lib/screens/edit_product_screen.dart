@@ -69,6 +69,14 @@ class _EditProductScreenState extends State<EditProductScreen> {
     super.dispose();
   }
 
+  bool _isValidImageUrl(String value) {
+    final uri = Uri.tryParse(value.trim());
+    return uri != null &&
+        uri.hasScheme &&
+        (uri.scheme == 'http' || uri.scheme == 'https') &&
+        uri.host.isNotEmpty;
+  }
+
   void _saveForm() {
     if (!(_formKey.currentState?.validate() ?? false)) return;
     final provider = context.read<ProductsProvider>();
@@ -89,6 +97,7 @@ class _EditProductScreenState extends State<EditProductScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final previewUrl = _imageUrlController.text.trim();
     return Scaffold(
       appBar: AppBar(
         title: Text(_editingId == null ? 'Add Product' : 'Edit Product'),
@@ -123,6 +132,12 @@ class _EditProductScreenState extends State<EditProductScreen> {
                   onFieldSubmitted: (_) {
                     FocusScope.of(context).requestFocus(_priceFocusNode);
                   },
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return 'Please enter a product title.';
+                    }
+                    return null;
+                  },
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
@@ -138,6 +153,16 @@ class _EditProductScreenState extends State<EditProductScreen> {
                   onFieldSubmitted: (_) {
                     FocusScope.of(context).requestFocus(_descriptionFocusNode);
                   },
+                  validator: (value) {
+                    final parsed = double.tryParse((value ?? '').trim());
+                    if (parsed == null) {
+                      return 'Please enter a valid number.';
+                    }
+                    if (parsed <= 0) {
+                      return 'Price must be greater than zero.';
+                    }
+                    return null;
+                  },
                 ),
                 const SizedBox(height: 12),
                 TextFormField(
@@ -149,18 +174,68 @@ class _EditProductScreenState extends State<EditProductScreen> {
                   ),
                   maxLines: 3,
                   keyboardType: TextInputType.multiline,
+                  validator: (value) {
+                    final trimmed = (value ?? '').trim();
+                    if (trimmed.isEmpty) {
+                      return 'Please enter a description.';
+                    }
+                    if (trimmed.length < 10) {
+                      return 'Description must be at least 10 characters.';
+                    }
+                    return null;
+                  },
                 ),
                 const SizedBox(height: 12),
-                TextFormField(
-                  controller: _imageUrlController,
-                  focusNode: _imageUrlFocusNode,
-                  decoration: const InputDecoration(
-                    labelText: 'Image URL',
-                    border: OutlineInputBorder(),
-                  ),
-                  keyboardType: TextInputType.url,
-                  textInputAction: TextInputAction.done,
-                  onFieldSubmitted: (_) => _saveForm(),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Container(
+                      width: 92,
+                      height: 92,
+                      margin: const EdgeInsets.only(right: 12),
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: Theme.of(context).colorScheme.outlineVariant,
+                        ),
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      alignment: Alignment.center,
+                      child: _isValidImageUrl(previewUrl)
+                          ? Image.network(
+                              previewUrl,
+                              fit: BoxFit.cover,
+                              width: 92,
+                              height: 92,
+                              errorBuilder: (_, _, _) =>
+                                  const Icon(Icons.broken_image_outlined),
+                            )
+                          : const Text(
+                              'Preview',
+                              textAlign: TextAlign.center,
+                            ),
+                    ),
+                    Expanded(
+                      child: TextFormField(
+                        controller: _imageUrlController,
+                        focusNode: _imageUrlFocusNode,
+                        decoration: const InputDecoration(
+                          labelText: 'Image URL',
+                          border: OutlineInputBorder(),
+                        ),
+                        keyboardType: TextInputType.url,
+                        textInputAction: TextInputAction.done,
+                        onChanged: (_) => setState(() {}),
+                        onFieldSubmitted: (_) => _saveForm(),
+                        validator: (value) {
+                          if (!_isValidImageUrl(value ?? '')) {
+                            return 'Enter a valid http/https image URL.';
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                  ],
                 ),
                 const SizedBox(height: 16),
                 SizedBox(

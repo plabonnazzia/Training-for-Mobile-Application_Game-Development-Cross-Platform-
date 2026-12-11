@@ -2,15 +2,19 @@ import 'package:material_ui/material_ui.dart';
 
 import '../models/article.dart';
 import '../repositories/news_repository.dart';
+import '../services/article_launcher.dart';
+import 'article_detail_screen.dart';
 
 class HeadlinesScreen extends StatefulWidget {
   const HeadlinesScreen({
     super.key,
     required this.repository,
+    this.launcher = const ArticleLauncher(),
     this.onArticleTap,
   });
 
   final NewsRepository repository;
+  final ArticleLauncher launcher;
   final void Function(BuildContext context, Article article)? onArticleTap;
 
   @override
@@ -172,15 +176,30 @@ class _HeadlinesScreenState extends State<HeadlinesScreen> {
                       clipBehavior: Clip.antiAlias,
                       margin: const EdgeInsets.only(bottom: 12),
                       child: InkWell(
-                        onTap: widget.onArticleTap == null
-                            ? null
-                            : () => widget.onArticleTap!(context, article),
+                        onTap: () {
+                          final customTap = widget.onArticleTap;
+                          if (customTap != null) {
+                            customTap(context, article);
+                            return;
+                          }
+                          Navigator.of(context).push(
+                            MaterialPageRoute<void>(
+                              builder: (_) => ArticleDetailScreen(
+                                article: article,
+                                launcher: widget.launcher,
+                              ),
+                            ),
+                          );
+                        },
                         child: Padding(
                           padding: const EdgeInsets.all(12),
                           child: Row(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              _ArticleThumbnail(article: article),
+                              Hero(
+                                tag: article.heroTag,
+                                child: _ArticleThumbnail(article: article),
+                              ),
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Column(

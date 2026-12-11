@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:dokan_shop_app/main.dart';
 import 'package:dokan_shop_app/utils/currency_formatter.dart';
@@ -25,5 +26,22 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  testWidgets('Favorite toggle via Consumer updates favorites filter',
+      (tester) async {
+    await tester.pumpWidget(const DokanApp());
+
+    await tester.tap(find.byIcon(Icons.favorite_border).first);
+    await tester.pump();
+    expect(find.byIcon(Icons.favorite), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.more_vert));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Only Favorites'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Jamdani Tote Bag'), findsOneWidget);
+    expect(find.text('Terracotta Tea Mug'), findsNothing);
   });
 }

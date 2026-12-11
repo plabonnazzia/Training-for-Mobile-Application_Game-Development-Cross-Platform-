@@ -1,20 +1,20 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../models/product.dart';
+import '../providers/products_provider.dart';
 import '../screens/product_detail_screen.dart';
 import '../utils/currency_formatter.dart';
 
 class ProductItem extends StatelessWidget {
-  const ProductItem({
-    super.key,
-    required this.product,
-  });
-
-  final Product product;
+  const ProductItem({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final product = Provider.of<Product>(context, listen: false);
+    final productsProvider = context.read<ProductsProvider>();
     final colorScheme = Theme.of(context).colorScheme;
+
     return ClipRRect(
       borderRadius: BorderRadius.circular(12),
       child: Material(
@@ -29,6 +29,28 @@ class ProductItem extends StatelessWidget {
           child: GridTile(
             footer: GridTileBar(
               backgroundColor: Colors.black87,
+              leading: Consumer<Product>(
+                builder: (_, item, _) => Semantics(
+                  label: item.isFavorite
+                      ? 'Remove ${item.title} from favorites'
+                      : 'Add ${item.title} to favorites',
+                  button: true,
+                  child: IconButton(
+                    constraints:
+                        const BoxConstraints(minWidth: 48, minHeight: 48),
+                    tooltip: item.isFavorite
+                        ? 'Remove favorite'
+                        : 'Mark favorite',
+                    icon: Icon(
+                      item.isFavorite ? Icons.favorite : Icons.favorite_border,
+                      color: item.isFavorite ? Colors.redAccent : Colors.white,
+                    ),
+                    onPressed: () {
+                      productsProvider.toggleFavoriteLocal(item.id);
+                    },
+                  ),
+                ),
+              ),
               title: Text(product.title),
               subtitle: Text(CurrencyFormatter.formatBdt(product.price)),
             ),

@@ -48,4 +48,10 @@ class ProductsProvider extends ChangeNotifier {
   Product findById(String id) {
     return _items.firstWhere((product) => product.id == id);
   }
+
+  void toggleFavoriteLocal(String id) {
+    final product = findById(id);
+    product.setFavoriteLocal(!product.isFavorite);
+    notifyListeners();
+  }
 }

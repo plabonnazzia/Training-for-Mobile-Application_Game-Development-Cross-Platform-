@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../models/product.dart';
 import '../providers/products_provider.dart';
 import 'product_item.dart';
 
@@ -14,13 +15,17 @@ class ProductsGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final productsData = Provider.of<ProductsProvider>(context);
+    final productsData = context.watch<ProductsProvider>();
     final products =
         showFavoritesOnly ? productsData.favoriteItems : productsData.items;
 
     if (products.isEmpty) {
-      return const Center(
-        child: Text('No products found.'),
+      return Center(
+        child: Text(
+          showFavoritesOnly
+              ? 'No favorite products yet.'
+              : 'No products found.',
+        ),
       );
     }
 
@@ -40,8 +45,9 @@ class ProductsGrid extends StatelessWidget {
             mainAxisSpacing: 12,
           ),
           itemCount: products.length,
-          itemBuilder: (context, index) => ProductItem(
-            product: products[index],
+          itemBuilder: (context, index) => ChangeNotifierProvider<Product>.value(
+            value: products[index],
+            child: const ProductItem(),
           ),
         );
       },

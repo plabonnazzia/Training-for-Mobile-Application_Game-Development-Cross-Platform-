@@ -1,0 +1,29 @@
+{
+  "status": "ok",
+  "articles": [
+    {
+      "source": {"id": "flutter-blog", "name": "Flutter Dev Notes"},
+      "title": "Responsive Grids and Hero Transitions in Flutter",
+      "description": "Building smooth multi-column layouts and shared-element Hero animations across mobile and web viewports.",
+      "url": "https://docs.flutter.dev/ui/animations/hero-animations",
+      "urlToImage": "https://picsum.photos/seed/khobor1/600/320",
+      "publishedAt": "2026-11-10T08:00:00Z"
+    },
+    {
+      "source": {"id": "dart-news", "name": "Dart Language Digest"},
+      "title": "Null Safety and Repository Testing Without Live Networks",
+      "description": "Using MockClient and fake repositories keeps widget and unit tests fast and deterministic.",
+      "url": "https://dart.dev/null-safety",
+      "urlToImage": "https://picsum.photos/seed/khobor2/600/320",
+      "publishedAt": "2026-11-12T10:30:00Z"
+    },
+    {
+      "source": {"id": "bd-tech", "name": "Chattogram Dev Chronicle"},
+      "title": "Bilingual Mobile Apps with Hind Siliguri and ARB Localization",
+      "description": "Tips for clean Bangla and English typography alongside accessible touch targets.",
+      "url": "https://docs.flutter.dev/ui/accessibility-and-internationalization/internationalization",
+      "urlToImage": "https://picsum.photos/seed/khobor3/600/320",
+      "publishedAt": "2026-11-14T15:15:00Z"
+    }
+  ]
+}

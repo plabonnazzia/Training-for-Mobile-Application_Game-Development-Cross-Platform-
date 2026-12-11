@@ -13,7 +13,7 @@
 - [x] **Phase 5**: Days 41–45 + `backend/mock-api`
 - [x] **Phase 6**: Days 46–50 + Hind Siliguri font + `en`/`bn` l10n + dark mode + accessibility
 - [x] **Phase 7**: Capstone C4 (`apps/04-hisab-khata`) + expanded tests + `docs/decisions.md` + DoD Audit #1
-- [ ] **Phase 8**: GitHub Actions workflows (`ci.yml`, `pages.yml`, `release.yml`) + final `README.md` + `scripts/verify.sh` + Web/target build + DoD Audit #2
+- [x] **Phase 8**: GitHub Actions workflows (`ci.yml`, `pages.yml`, `release.yml`) + final `README.md` + `scripts/verify.sh` + Web/target build + DoD Audit #2
 - [ ] **Phase 9**: Final `PROGRESS.md` + `v1.0.0` local tag + `../flutter-mobile-app-50-days-with-git.zip` & `../flutter-mobile-app-50-days-clean.zip`
 
 ---
@@ -57,7 +57,7 @@
 |---|---|---|
 | Android | not tried | Android SDK not installed in this Linux container (`flutter doctor`) |
 | iOS | not tried | Requires macOS + Xcode |
-| Web | not tried | Planned `flutter build web` check in Phase 8 |
+| Web | verified (C1 build) | `apps/01-shop-app` `flutter build web --no-wasm-dry-run --release --dart-define=USE_MOCK=true` built `build/web/main.dart.js` in 38.1s (default wasm dry-run timed out locally in 2GB RAM container) |
 | Windows | not tried | Not on Windows |
 | macOS | not tried | Not on macOS |
 | Linux | not tried | Linux GTK/Clang toolchain not installed in this container (`flutter doctor`) |
@@ -86,3 +86,5 @@
 | 7 | `flutter gen-l10n && flutter analyze --no-pub && flutter test --no-pub -j 1` (`apps/04-hisab-khata`) | **PASS (exit 0)** | **11/11 tests passed**, 0 analyzer issues (`CustomPaint` 7-day chart, `en`/`bn`, dark mode, `shared_preferences`) |
 | 7 | `./scripts/verify.sh` (Phase 7 full run, `TMPDIR=/var/tmp/ftmp`) | Timeout (300s) | Reached 28/32 (`day-26`) at 300s limit; re-run with 600s timeout |
 | 7 | `./scripts/verify.sh` (Phase 7 full run, 600s timeout) | **PASS (exit 0)** | **32/32 passed** (C0–C4 + 26 lesson demos + `backend/mock-api`), 0 issues |
+| 8 | `flutter build web --release --dart-define=USE_MOCK=true` (`apps/01-shop-app`, initial) | Fail / Timeout | Added `web/` via `flutter create . --platforms web`; default wasm dry-run timed out in 2GB container |
+| 8 | `flutter build web --no-wasm-dry-run --release --dart-define=USE_MOCK=true` (`apps/01-shop-app`) | **PASS (exit 0)** | Built `build/web/index.html` + `build/web/main.dart.js` (3.26 MB) in 38.1s |

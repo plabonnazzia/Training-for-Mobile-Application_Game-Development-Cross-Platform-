@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter 3.50.3
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: 'stable'
+          cache: true
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: backend/mock-api/package-lock.json
+
+      - name: Install mock API dependencies
+        working-directory: backend/mock-api
+        run: npm ci
+
+      - name: Verify no committed secrets
+        run: |
+          if git ls-files | grep -E '(^|/)\.env$|\.jks$|\.keystore$|key\.properties$|google-services\.json$|GoogleService-Info\.plist$'; then
+            echo "Secret or signing file detected in git index!"
+            exit 1
+          fi
+
+      - name: Run full repository verification
+        run: ./scripts/verify.sh

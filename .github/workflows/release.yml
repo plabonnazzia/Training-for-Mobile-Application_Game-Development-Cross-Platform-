@@ -1,0 +1,55 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter 3.50.3
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.3'
+          channel: 'stable'
+          cache: true
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: backend/mock-api/package-lock.json
+
+      - name: Install mock API dependencies
+        working-directory: backend/mock-api
+        run: npm ci
+
+      - name: Verify all packages
+        run: ./scripts/verify.sh
+
+      - name: Build Dokan Web bundle
+        working-directory: apps/01-shop-app
+        run: |
+          flutter pub get --no-example
+          flutter gen-l10n
+          flutter build web --release --dart-define=USE_MOCK=true
+
+      - name: Package Web demo archive
+        run: |
+          tar -czf dokan-web-${{ github.ref_name }}.tar.gz -C apps/01-shop-app/build/web .
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            dokan-web-${{ github.ref_name }}.tar.gz

@@ -10,7 +10,7 @@
 - [x] **Phase 2**: Days 12–31 + Capstone C0 (`apps/00-dart-fundamentals`)
 - [x] **Phase 3**: Days 32–37 + Capstone C2 (`apps/02-news-reader`) + Capstone C3 (`apps/03-weather-bd`)
 - [x] **Phase 4**: Capstone C1 (`apps/01-shop-app`) core — Days 38–40
-- [ ] **Phase 5**: Days 41–45 + `backend/mock-api`
+- [x] **Phase 5**: Days 41–45 + `backend/mock-api`
 - [ ] **Phase 6**: Days 46–50 + Hind Siliguri font + `en`/`bn` l10n + dark mode + accessibility
 - [ ] **Phase 7**: Capstone C4 (`apps/04-hisab-khata`) + expanded tests + `docs/decisions.md` + DoD Audit #1
 - [ ] **Phase 8**: GitHub Actions workflows (`ci.yml`, `pages.yml`, `release.yml`) + final `README.md` + `scripts/verify.sh` + Web/target build + DoD Audit #2
@@ -35,7 +35,7 @@
 - [x] Days 27–31: Dart days (`day-27-future` .. `day-31-models-json`)
 - [x] Days 32–35: News app days (`day-32-remote-data-news` .. `day-35-news-ontap`; tagged `news-day-32`..`news-day-35`)
 - [x] Days 36–37: Lesson demos (`day-36-gridview-hero`, `day-37-stack-alertdialog`)
-- [ ] Days 38–49: Shop app days (`day-38-shop-planning-provider-intro` .. `day-49-fade-hero-slivers-transitions`) — *38–40 done (`shop-day-38`..`shop-day-40`), 41–49 pending*
+- [ ] Days 38–49: Shop app days (`day-38-shop-planning-provider-intro` .. `day-49-fade-hero-slivers-transitions`) — *38–45 done (`shop-day-38`..`shop-day-45`), 46–49 pending*
 - [ ] Day 50: `day-50-publishing` (theory + checklist)
 
 ---
@@ -47,7 +47,7 @@
 - [x] **C2** (`apps/02-news-reader` — Khobor, >= 8 tests; 10 passed)
 - [x] **C3** (`apps/03-weather-bd` — Abohawa BD, >= 8 tests; 10 passed)
 - [ ] **C4** (`apps/04-hisab-khata` — Hisab Khata, >= 10 tests)
-- [ ] **Backend** (`backend/mock-api` — Express + JSON store + `npm test`)
+- [x] **Backend** (`backend/mock-api` — Express + JSON store + `npm test`)
 
 ---
 
@@ -79,3 +79,6 @@
 | 3 | `flutter analyze && flutter test -j 1` (`apps/03-weather-bd`) | **PASS (exit 0)** | **10/10 tests passed**, 0 issues (fixed list scroll test on day 7) |
 | 3 | `./scripts/verify.sh` (Phase 3 full run, `TMPDIR=/var/tmp/ftmp`) | **PASS (exit 0)** | **29/29 passed** (`apps/00,02,03` + `day-03`..`26,36,37`), 0 issues |
 | 4 | `flutter analyze && flutter test -j 1` (`apps/01-shop-app`, Days 38–40) | **PASS (exit 0)** | **6/6 tests passed**, 0 analyzer issues; tagged `shop-day-38`..`shop-day-40` |
+| 5 | `npm test` (`backend/mock-api`) | **PASS (exit 0)** | **1/1 smoke test passed** (`/products`, `/auth/signup`, `/auth/login`, `/orders`, 401 check) |
+| 5 | `flutter analyze && flutter test -j 1` (`apps/01-shop-app`, Day 43 initial) | Fail (exit 1) | Caught 2 `prefer_initializing_formals` info lints in `ProductsProvider`; fixed immediately |
+| 5 | `flutter analyze && flutter test -j 1` (`apps/01-shop-app`, Days 41–45) | **PASS (exit 0)** | **11/11 tests passed**, 0 analyzer issues; tagged `shop-day-41`..`shop-day-45` |

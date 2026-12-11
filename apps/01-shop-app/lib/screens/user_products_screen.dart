@@ -14,6 +14,7 @@ class UserProductsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final productsData = context.watch<ProductsProvider>();
+    final messenger = ScaffoldMessenger.of(context);
 
     return Scaffold(
       appBar: AppBar(
@@ -34,24 +35,47 @@ class UserProductsScreen extends StatelessWidget {
         ],
       ),
       drawer: const AppDrawer(),
-      body: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
-          child: productsData.items.isEmpty
-              ? const Center(child: Text('No products created yet.'))
-              : ListView.builder(
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  itemCount: productsData.items.length,
-                  itemBuilder: (_, index) {
-                    final product = productsData.items[index];
-                    return UserProductItem(
-                      product: product,
-                      onDelete: (item) async {
-                        productsData.deleteProductLocal(item.id);
-                      },
-                    );
-                  },
+      body: RefreshIndicator(
+        onRefresh: () =>
+            context.read<ProductsProvider>().fetchAndSetProducts(
+                  filterByUser: true,
                 ),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 720),
+            child: productsData.items.isEmpty
+                ? ListView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    children: const [
+                      SizedBox(height: 160),
+                      Center(child: Text('No products created yet.')),
+                    ],
+                  )
+                : ListView.builder(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    itemCount: productsData.items.length,
+                    itemBuilder: (_, index) {
+                      final product = productsData.items[index];
+                      return UserProductItem(
+                        product: product,
+                        onDelete: (item) async {
+                          try {
+                            await productsData.deleteProduct(item.id);
+                          } catch (_) {
+                            messenger
+                              ..hideCurrentSnackBar()
+                              ..showSnackBar(
+                                const SnackBar(
+                                  content: Text('Deleting failed!'),
+                                ),
+                              );
+                          }
+                        },
+                      );
+                    },
+                  ),
+          ),
         ),
       ),
     );

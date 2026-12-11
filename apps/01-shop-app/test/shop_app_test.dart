@@ -2,9 +2,20 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:dokan_shop_app/main.dart';
+import 'package:dokan_shop_app/models/http_exception.dart';
+import 'package:dokan_shop_app/models/product.dart';
 import 'package:dokan_shop_app/providers/cart_provider.dart';
 import 'package:dokan_shop_app/providers/orders_provider.dart';
+import 'package:dokan_shop_app/providers/products_provider.dart';
+import 'package:dokan_shop_app/repositories/product_repository.dart';
 import 'package:dokan_shop_app/utils/currency_formatter.dart';
+
+class _FailingDeleteRepo extends MockProductRepository {
+  @override
+  Future<void> deleteProduct(String id, {String? authToken}) async {
+    throw const AppHttpException('Delete rejected by server', statusCode: 500);
+  }
+}
 
 void main() {
   group('Currency & Providers unit tests', () {
@@ -44,6 +55,42 @@ void main() {
       orders.addOrder(cart.items.values.toList(), cart.totalAmount);
       expect(orders.orders.length, 1);
       expect(orders.orders.first.amount, 1000);
+    });
+
+    test('ProductsProvider updates product and rolls back failed delete',
+        () async {
+      final provider = ProductsProvider(
+        repository: _FailingDeleteRepo(),
+        initialItems: [
+          Product(
+            id: 'p1',
+            title: 'Jamdani Tote Bag',
+            description: 'Handwoven cotton tote.',
+            price: 1250,
+            imageUrl: 'https://picsum.photos/seed/dokan1/400/300',
+          ),
+        ],
+      );
+
+      await provider.updateProduct(
+        'p1',
+        Product(
+          id: 'p1',
+          title: 'Jamdani Tote Bag v2',
+          description: 'Updated cotton tote.',
+          price: 1350,
+          imageUrl: 'https://picsum.photos/seed/dokan1/400/300',
+        ),
+      );
+      expect(provider.findById('p1').title, 'Jamdani Tote Bag v2');
+      expect(provider.findById('p1').price, 1350);
+
+      await expectLater(
+        () => provider.deleteProduct('p1'),
+        throwsA(isA<AppHttpException>()),
+      );
+      expect(provider.items.length, 1);
+      expect(provider.findById('p1').title, 'Jamdani Tote Bag v2');
     });
   });
 
@@ -153,6 +200,31 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Nakshi Kantha'), findsOneWidget);
+    });
+
+    testWidgets('Pull-to-refresh and optimistic delete rollback UI',
+        (tester) async {
+      await tester.pumpWidget(
+        DokanApp(productRepository: _FailingDeleteRepo()),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.fling(find.byType(GridView), const Offset(0, 300), 1000);
+      await tester.pumpAndSettle();
+      expect(find.text('Jamdani Tote Bag'), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Manage Products'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.delete_outline).first);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Delete'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Deleting failed!'), findsOneWidget);
+      expect(find.text('Jamdani Tote Bag'), findsOneWidget);
     });
   });
 }

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/cart_provider.dart';
+import '../providers/products_provider.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/cart_badge.dart';
 import '../widgets/products_grid.dart';
@@ -18,9 +19,66 @@ class ProductsOverviewScreen extends StatefulWidget {
 
 class _ProductsOverviewScreenState extends State<ProductsOverviewScreen> {
   bool _showOnlyFavorites = false;
+  bool _isLoading = false;
+  String? _errorMessage;
+
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(_refreshProducts);
+  }
+
+  Future<void> _refreshProducts() async {
+    if (!mounted) return;
+    final provider = context.read<ProductsProvider>();
+    setState(() {
+      _isLoading = provider.items.isEmpty;
+      _errorMessage = null;
+    });
+    try {
+      await provider.fetchAndSetProducts();
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _errorMessage = error.toString();
+      });
+    } finally {
+      if (mounted) {
+        setState(() => _isLoading = false);
+      }
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final productsCount = context.watch<ProductsProvider>().items.length;
+    Widget body;
+    if (_isLoading && productsCount == 0) {
+      body = const Center(child: CircularProgressIndicator());
+    } else if (_errorMessage != null && productsCount == 0) {
+      body = Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('Could not load products: $_errorMessage'),
+              const SizedBox(height: 12),
+              FilledButton(
+                onPressed: _refreshProducts,
+                child: const Text('Retry'),
+              ),
+            ],
+          ),
+        ),
+      );
+    } else {
+      body = RefreshIndicator(
+        onRefresh: _refreshProducts,
+        child: ProductsGrid(showFavoritesOnly: _showOnlyFavorites),
+      );
+    }
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Dokan'),
@@ -69,7 +127,7 @@ class _ProductsOverviewScreenState extends State<ProductsOverviewScreen> {
         ],
       ),
       drawer: const AppDrawer(),
-      body: ProductsGrid(showFavoritesOnly: _showOnlyFavorites),
+      body: body,
     );
   }
 }

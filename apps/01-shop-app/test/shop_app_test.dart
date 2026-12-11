@@ -171,6 +171,13 @@ void main() {
 
       expect(find.text('Login'), findsOneWidget);
 
+      await tester.tap(find.text('Create a new account'));
+      await tester.pumpAndSettle();
+      expect(find.text('Confirm Password'), findsOneWidget);
+
+      await tester.tap(find.text('Already have an account? Login'));
+      await tester.pumpAndSettle();
+
       await tester.enterText(
         find.byType(TextFormField).at(0),
         'fail@test.com',

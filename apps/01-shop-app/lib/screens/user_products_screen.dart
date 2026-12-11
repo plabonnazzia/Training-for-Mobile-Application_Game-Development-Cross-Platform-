@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/generated/app_localizations.dart';
 import '../providers/products_provider.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/user_product_item.dart';
@@ -13,12 +14,13 @@ class UserProductsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final productsData = context.watch<ProductsProvider>();
     final messenger = ScaffoldMessenger.of(context);
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Manage Products'),
+        title: Text(l10n.manageProductsTitle),
         actions: [
           Semantics(
             label: 'Add new product',

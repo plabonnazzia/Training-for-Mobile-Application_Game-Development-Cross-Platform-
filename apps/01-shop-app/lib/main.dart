@@ -1,11 +1,17 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show GlobalCupertinoLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'config/app_config.dart';
+import 'helpers/custom_route.dart';
+import 'l10n/generated/app_localizations.dart';
 import 'providers/auth_provider.dart';
 import 'providers/cart_provider.dart';
 import 'providers/orders_provider.dart';
 import 'providers/products_provider.dart';
+import 'providers/settings_provider.dart';
 import 'repositories/auth_repository.dart';
 import 'repositories/order_repository.dart';
 import 'repositories/product_repository.dart';
@@ -53,6 +59,26 @@ class DokanApp extends StatelessWidget {
     return HttpOrderRepository(baseUrl: AppConfig.apiBaseUrl);
   }
 
+  ThemeData _buildTheme(Brightness brightness) {
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: const Color(0xFF006A4E),
+      brightness: brightness,
+    );
+    return ThemeData(
+      colorScheme: colorScheme,
+      fontFamily: 'HindSiliguri',
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: CustomPageTransitionsBuilder(),
+          TargetPlatform.iOS: CustomPageTransitionsBuilder(),
+          TargetPlatform.linux: CustomPageTransitionsBuilder(),
+          TargetPlatform.macOS: CustomPageTransitionsBuilder(),
+          TargetPlatform.windows: CustomPageTransitionsBuilder(),
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final resolvedAuthRepo = _resolveAuthRepository();
@@ -60,6 +86,9 @@ class DokanApp extends StatelessWidget {
     final resolvedOrderRepo = _resolveOrderRepository();
     return MultiProvider(
       providers: [
+        ChangeNotifierProvider<SettingsProvider>(
+          create: (_) => SettingsProvider()..loadPreferences(),
+        ),
         ChangeNotifierProvider<AuthProvider>(
           create: (_) => AuthProvider(
             repository: resolvedAuthRepo,
@@ -95,14 +124,23 @@ class DokanApp extends StatelessWidget {
           },
         ),
       ],
-      child: Consumer<AuthProvider>(
-        builder: (_, auth, _) => MaterialApp(
-          title: 'Dokan — Shop App',
-          theme: ThemeData(
-            colorScheme: ColorScheme.fromSeed(
-              seedColor: const Color(0xFF006A4E),
-            ),
-          ),
+      child: Consumer2<AuthProvider, SettingsProvider>(
+        builder: (_, auth, settings, _) => MaterialApp(
+          onGenerateTitle: (ctx) => AppLocalizations.of(ctx)!.appTitle,
+          theme: _buildTheme(Brightness.light),
+          darkTheme: _buildTheme(Brightness.dark),
+          themeMode: settings.themeMode,
+          locale: settings.locale,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: const [
+            Locale('en'),
+            Locale('bn'),
+          ],
           home: auth.isAuth
               ? const ProductsOverviewScreen()
               : _AutoLoginGate(auth: auth),

@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -23,34 +25,48 @@ class _OrderCardState extends State<OrderCard> {
   Widget build(BuildContext context) {
     final formattedDate =
         DateFormat('dd MMM yyyy, hh:mm a').format(widget.order.dateTime.toLocal());
+    final expandedHeight =
+        math.min(widget.order.products.length * 28.0 + 32.0, 180.0);
 
-    return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-      child: Column(
-        children: [
-          ListTile(
-            title: Text(CurrencyFormatter.formatBdt(widget.order.amount)),
-            subtitle: Text(formattedDate),
-            trailing: Semantics(
-              label: _expanded ? 'Collapse order details' : 'Expand order details',
-              button: true,
-              child: IconButton(
-                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
-                tooltip: _expanded ? 'Collapse order' : 'Expand order',
-                icon: Icon(_expanded ? Icons.expand_less : Icons.expand_more),
-                onPressed: () {
-                  setState(() {
-                    _expanded = !_expanded;
-                  });
-                },
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeInOut,
+      margin: EdgeInsets.symmetric(
+        horizontal: 12,
+        vertical: _expanded ? 10 : 6,
+      ),
+      child: Card(
+        margin: EdgeInsets.zero,
+        child: Column(
+          children: [
+            ListTile(
+              title: Text(CurrencyFormatter.formatBdt(widget.order.amount)),
+              subtitle: Text(formattedDate),
+              trailing: Semantics(
+                label: _expanded
+                    ? 'Collapse order details'
+                    : 'Expand order details',
+                button: true,
+                child: IconButton(
+                  constraints:
+                      const BoxConstraints(minWidth: 48, minHeight: 48),
+                  tooltip: _expanded ? 'Collapse order' : 'Expand order',
+                  icon:
+                      Icon(_expanded ? Icons.expand_less : Icons.expand_more),
+                  onPressed: () {
+                    setState(() {
+                      _expanded = !_expanded;
+                    });
+                  },
+                ),
               ),
             ),
-          ),
-          AnimatedCrossFade(
-            firstChild: const SizedBox.shrink(),
-            secondChild: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: Column(
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeInOut,
+              height: _expanded ? expandedHeight : 0,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: ListView(
                 children: [
                   const Divider(),
                   for (final prod in widget.order.products)
@@ -62,7 +78,8 @@ class _OrderCardState extends State<OrderCard> {
                           Expanded(
                             child: Text(
                               prod.title,
-                              style: const TextStyle(fontWeight: FontWeight.w500),
+                              style:
+                                  const TextStyle(fontWeight: FontWeight.w500),
                             ),
                           ),
                           Text(
@@ -74,12 +91,8 @@ class _OrderCardState extends State<OrderCard> {
                 ],
               ),
             ),
-            crossFadeState: _expanded
-                ? CrossFadeState.showSecond
-                : CrossFadeState.showFirst,
-            duration: const Duration(milliseconds: 220),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

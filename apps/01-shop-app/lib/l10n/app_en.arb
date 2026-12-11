@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "appTitle": "Dokan",
+  "menuTitle": "Dokan Menu",
+  "shopNav": "Shop",
+  "ordersNav": "Orders",
+  "manageProductsNav": "Manage Products",
+  "logout": "Logout",
+  "darkMode": "Dark Mode",
+  "languageLabel": "Language: English",
+  "onlyFavorites": "Only Favorites",
+  "showAll": "Show All",
+  "yourCart": "Your Cart",
+  "yourOrders": "Your Orders",
+  "manageProductsTitle": "Manage Products",
+  "orderNow": "Order Now",
+  "addToCart": "Add to Cart",
+  "login": "Login",
+  "signUp": "Sign Up",
+  "demoLogin": "Demo Login"
+}

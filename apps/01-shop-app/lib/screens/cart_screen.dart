@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/generated/app_localizations.dart';
 import '../providers/cart_provider.dart';
 import '../providers/orders_provider.dart';
 import '../utils/currency_formatter.dart';
@@ -13,11 +14,12 @@ class CartScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final cart = context.watch<CartProvider>();
     final items = cart.items.values.toList();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Your Cart')),
+      appBar: AppBar(title: Text(l10n.yourCart)),
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 720),
@@ -106,6 +108,7 @@ class _OrderNowButtonState extends State<_OrderNowButton> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final disabled = widget.cart.items.isEmpty || _isPlacing;
     return FilledButton(
       onPressed: disabled ? null : _placeOrder,
@@ -115,7 +118,7 @@ class _OrderNowButtonState extends State<_OrderNowButton> {
               height: 18,
               child: CircularProgressIndicator(strokeWidth: 2),
             )
-          : const Text('Order Now'),
+          : Text(l10n.orderNow),
     );
   }
 }

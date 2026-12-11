@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/generated/app_localizations.dart';
 import '../models/http_exception.dart';
 import '../providers/auth_provider.dart';
 
@@ -125,6 +126,7 @@ class _AuthScreenState extends State<AuthScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
     final isSignup = _authMode == AuthMode.signup;
 
@@ -260,7 +262,7 @@ class _AuthScreenState extends State<AuthScreen>
                                 width: double.infinity,
                                 child: FilledButton(
                                   onPressed: _submit,
-                                  child: Text(isSignup ? 'Sign Up' : 'Login'),
+                                  child: Text(isSignup ? l10n.signUp : l10n.login),
                                 ),
                               ),
                               const SizedBox(height: 8),
@@ -278,7 +280,7 @@ class _AuthScreenState extends State<AuthScreen>
                                 child: OutlinedButton.icon(
                                   onPressed: _demoLogin,
                                   icon: const Icon(Icons.bolt_outlined),
-                                  label: const Text('Demo Login'),
+                                  label: Text(l10n.demoLogin),
                                 ),
                               ),
                             ],

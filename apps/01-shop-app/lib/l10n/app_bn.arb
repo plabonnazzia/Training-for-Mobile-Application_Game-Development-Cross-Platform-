@@ -1,0 +1,21 @@
+{
+  "@@locale": "bn",
+  "appTitle": "দোকান",
+  "menuTitle": "দোকান মেনু",
+  "shopNav": "দোকান",
+  "ordersNav": "অর্ডারসমূহ",
+  "manageProductsNav": "পণ্য ব্যবস্থাপনা",
+  "logout": "লগআউট",
+  "darkMode": "ডার্ক মোড",
+  "languageLabel": "ভাষা: বাংলা",
+  "onlyFavorites": "শুধু পছন্দের",
+  "showAll": "সব দেখুন",
+  "yourCart": "আপনার কার্ট",
+  "yourOrders": "আপনার অর্ডার",
+  "manageProductsTitle": "পণ্য ব্যবস্থাপনা",
+  "orderNow": "অর্ডার করুন",
+  "addToCart": "কার্টে যোগ করুন",
+  "login": "লগইন",
+  "signUp": "সাইন আপ",
+  "demoLogin": "ডেমো লগইন"
+}

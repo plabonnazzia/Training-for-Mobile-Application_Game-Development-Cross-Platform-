@@ -100,16 +100,28 @@ class ProductItem extends StatelessWidget {
                 ),
               ),
             ),
-            child: Image.network(
-              product.imageUrl,
-              fit: BoxFit.cover,
-              errorBuilder: (_, _, _) => Container(
-                color: colorScheme.secondaryContainer,
-                alignment: Alignment.center,
-                child: Icon(
-                  Icons.shopping_bag_outlined,
-                  size: 40,
-                  color: colorScheme.onSecondaryContainer,
+            child: Hero(
+              tag: product.id,
+              child: Image.network(
+                product.imageUrl,
+                fit: BoxFit.cover,
+                frameBuilder: (_, child, frame, wasSynchronouslyLoaded) {
+                  if (wasSynchronouslyLoaded) return child;
+                  return AnimatedOpacity(
+                    opacity: frame == null ? 0.3 : 1.0,
+                    duration: const Duration(milliseconds: 260),
+                    curve: Curves.easeOut,
+                    child: child,
+                  );
+                },
+                errorBuilder: (_, _, _) => Container(
+                  color: colorScheme.secondaryContainer,
+                  alignment: Alignment.center,
+                  child: Icon(
+                    Icons.shopping_bag_outlined,
+                    size: 40,
+                    color: colorScheme.onSecondaryContainer,
+                  ),
                 ),
               ),
             ),

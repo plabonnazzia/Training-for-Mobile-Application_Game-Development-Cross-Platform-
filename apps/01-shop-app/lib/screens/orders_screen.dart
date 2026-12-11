@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/generated/app_localizations.dart';
 import '../providers/orders_provider.dart';
 import '../widgets/app_drawer.dart';
 import '../widgets/order_card.dart';
@@ -29,8 +30,9 @@ class _OrdersScreenState extends State<OrdersScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(title: const Text('Your Orders')),
+      appBar: AppBar(title: Text(l10n.yourOrders)),
       drawer: const AppDrawer(),
       body: FutureBuilder<void>(
         future: _ordersFuture,

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/generated/app_localizations.dart';
 import '../providers/cart_provider.dart';
 import '../providers/products_provider.dart';
 import '../widgets/app_drawer.dart';
@@ -51,6 +52,7 @@ class _ProductsOverviewScreenState extends State<ProductsOverviewScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final productsCount = context.watch<ProductsProvider>().items.length;
     Widget body;
     if (_isLoading && productsCount == 0) {
@@ -81,7 +83,7 @@ class _ProductsOverviewScreenState extends State<ProductsOverviewScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Dokan'),
+        title: Text(l10n.appTitle),
         actions: [
           Semantics(
             label: 'Filter products',
@@ -94,14 +96,14 @@ class _ProductsOverviewScreenState extends State<ProductsOverviewScreen> {
                   _showOnlyFavorites = selected == FilterOption.favorites;
                 });
               },
-              itemBuilder: (_) => const [
+              itemBuilder: (_) => [
                 PopupMenuItem(
                   value: FilterOption.favorites,
-                  child: Text('Only Favorites'),
+                  child: Text(l10n.onlyFavorites),
                 ),
                 PopupMenuItem(
                   value: FilterOption.all,
-                  child: Text('Show All'),
+                  child: Text(l10n.showAll),
                 ),
               ],
             ),

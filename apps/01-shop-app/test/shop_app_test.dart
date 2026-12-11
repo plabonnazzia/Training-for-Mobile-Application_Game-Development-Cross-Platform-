@@ -1,8 +1,13 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:dokan_shop_app/main.dart';
+import 'package:dokan_shop_app/models/cart_item.dart';
 import 'package:dokan_shop_app/models/http_exception.dart';
 import 'package:dokan_shop_app/models/order.dart';
 import 'package:dokan_shop_app/models/product.dart';
@@ -10,6 +15,7 @@ import 'package:dokan_shop_app/providers/auth_provider.dart';
 import 'package:dokan_shop_app/providers/cart_provider.dart';
 import 'package:dokan_shop_app/providers/orders_provider.dart';
 import 'package:dokan_shop_app/providers/products_provider.dart';
+import 'package:dokan_shop_app/providers/settings_provider.dart';
 import 'package:dokan_shop_app/repositories/auth_repository.dart';
 import 'package:dokan_shop_app/repositories/order_repository.dart';
 import 'package:dokan_shop_app/repositories/product_repository.dart';
@@ -156,6 +162,164 @@ void main() {
       await restored.logout();
       expect(restored.isAuth, isFalse);
       expect(restored.token, isNull);
+    });
+
+    test('Product and OrderItem JSON roundtrip serialization', () {
+      final product = Product(
+        id: 'p9',
+        title: 'Muslin Scarf',
+        description: 'Fine woven scarf.',
+        price: 950,
+        imageUrl: 'https://picsum.photos/seed/muslin/400/300',
+        isFavorite: true,
+        ownerId: 'u1',
+      );
+      final parsedProduct = Product.fromJson(product.toJson());
+      expect(parsedProduct.id, 'p9');
+      expect(parsedProduct.title, 'Muslin Scarf');
+      expect(parsedProduct.isFavorite, isTrue);
+
+      final order = OrderItem(
+        id: 'o1',
+        amount: 950,
+        products: const [
+          CartItem(
+            id: 'c1',
+            productId: 'p9',
+            title: 'Muslin Scarf',
+            quantity: 1,
+            price: 950,
+          ),
+        ],
+        dateTime: DateTime.utc(2026, 12, 11),
+        userId: 'u1',
+      );
+      final parsedOrder = OrderItem.fromJson(order.toJson());
+      expect(parsedOrder.id, 'o1');
+      expect(parsedOrder.products.single.title, 'Muslin Scarf');
+    });
+
+    test('SettingsProvider persists dark mode and Bangla locale', () async {
+      SharedPreferences.setMockInitialValues({});
+      final settings = SettingsProvider();
+      await settings.toggleDarkMode(true);
+      await settings.toggleLocale();
+
+      expect(settings.isDarkMode, isTrue);
+      expect(settings.isBangla, isTrue);
+
+      final restored = SettingsProvider();
+      await restored.loadPreferences();
+      expect(restored.themeMode, ThemeMode.dark);
+      expect(restored.locale, const Locale('bn'));
+    });
+
+    test('HttpProductRepository fetches and creates via MockClient', () async {
+      final client = MockClient((request) async {
+        if (request.method == 'GET' && request.url.path == '/products') {
+          return http.Response(
+            jsonEncode([
+              {
+                'id': 'p10',
+                'title': 'Clay Pot',
+                'description': 'Handcrafted pot',
+                'price': 320,
+                'imageUrl': 'https://picsum.photos/seed/clay/400/300',
+              },
+            ]),
+            200,
+          );
+        }
+        if (request.method == 'POST' && request.url.path == '/products') {
+          final body = jsonDecode(request.body) as Map<String, dynamic>;
+          return http.Response(
+            jsonEncode({...body, 'id': 'p11'}),
+            201,
+          );
+        }
+        return http.Response('Not found', 404);
+      });
+
+      final repo = HttpProductRepository(
+        baseUrl: 'http://localhost:3000',
+        client: client,
+      );
+      final fetched = await repo.fetchProducts(authToken: 'tok');
+      expect(fetched.single.title, 'Clay Pot');
+
+      final created = await repo.createProduct(
+        Product(
+          id: '',
+          title: 'Brass Lamp',
+          description: 'Traditional lamp',
+          price: 1500,
+          imageUrl: 'https://picsum.photos/seed/lamp/400/300',
+        ),
+        authToken: 'tok',
+      );
+      expect(created.id, 'p11');
+      expect(created.title, 'Brass Lamp');
+    });
+
+    test('HttpOrderRepository fetches and creates via MockClient', () async {
+      final client = MockClient((request) async {
+        if (request.method == 'GET' && request.url.path == '/orders') {
+          return http.Response(
+            jsonEncode([
+              {
+                'id': 'o99',
+                'amount': 500,
+                'dateTime': DateTime.utc(2026, 12, 11).toIso8601String(),
+                'products': [
+                  {
+                    'id': 'c1',
+                    'productId': 'p1',
+                    'title': 'Mug',
+                    'quantity': 1,
+                    'price': 500,
+                  },
+                ],
+              },
+            ]),
+            200,
+          );
+        }
+        if (request.method == 'POST' && request.url.path == '/orders') {
+          final body = jsonDecode(request.body) as Map<String, dynamic>;
+          return http.Response(
+            jsonEncode({
+              'id': 'o100',
+              'amount': body['amount'],
+              'dateTime': DateTime.utc(2026, 12, 11).toIso8601String(),
+              'products': body['products'],
+            }),
+            201,
+          );
+        }
+        return http.Response('Not found', 404);
+      });
+
+      final repo = HttpOrderRepository(
+        baseUrl: 'http://localhost:3000',
+        client: client,
+      );
+      final fetched = await repo.fetchOrders(authToken: 'tok');
+      expect(fetched.single.id, 'o99');
+
+      final created = await repo.createOrder(
+        products: const [
+          CartItem(
+            id: 'c1',
+            productId: 'p1',
+            title: 'Mug',
+            quantity: 1,
+            price: 500,
+          ),
+        ],
+        amount: 500,
+        authToken: 'tok',
+      );
+      expect(created.id, 'o100');
     });
   });
 
@@ -361,6 +525,38 @@ void main() {
       await tester.tap(find.text('Logout'));
       await tester.pumpAndSettle();
       expect(find.text('Login'), findsOneWidget);
+    });
+
+    testWidgets('Drawer switches Dark Mode and Bangla (bn) localization live',
+        (tester) async {
+      await tester.pumpWidget(DokanApp(initialSession: AuthSession.demo()));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Dark Mode'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Language: English'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('অর্ডারসমূহ'), findsOneWidget);
+      expect(find.text('ডার্ক মোড'), findsOneWidget);
+    });
+
+    testWidgets('ProductDetailScreen renders Hero and SliverAppBar',
+        (tester) async {
+      await tester.pumpWidget(DokanApp(initialSession: AuthSession.demo()));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(Hero), findsNWidgets(4));
+
+      await tester.tap(find.text('Jamdani Tote Bag'));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(SliverAppBar), findsOneWidget);
+      expect(find.byType(Hero), findsOneWidget);
     });
   });
 }

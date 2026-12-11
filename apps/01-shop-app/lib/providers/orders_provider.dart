@@ -13,8 +13,16 @@ class OrdersProvider extends ChangeNotifier {
         _orders = initialOrders ?? <OrderItem>[];
 
   final OrderRepository _repository;
-  final String? authToken;
+  String? authToken;
   List<OrderItem> _orders;
+
+  void updateAuth({String? authToken}) {
+    final changed = this.authToken != authToken;
+    this.authToken = authToken;
+    if (changed && authToken == null) {
+      _orders = <OrderItem>[];
+    }
+  }
 
   List<OrderItem> get orders => List.unmodifiable(_orders);
 

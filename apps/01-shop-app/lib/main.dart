@@ -66,14 +66,33 @@ class DokanApp extends StatelessWidget {
             initialSession: initialSession,
           ),
         ),
-        ChangeNotifierProvider<ProductsProvider>(
-          create: (_) => ProductsProvider(repository: resolvedProductRepo),
+        ChangeNotifierProxyProvider<AuthProvider, ProductsProvider>(
+          create: (_) => ProductsProvider(
+            repository: resolvedProductRepo,
+            authToken: initialSession?.token,
+            userId: initialSession?.userId,
+          ),
+          update: (_, auth, previous) {
+            final provider = previous ??
+                ProductsProvider(repository: resolvedProductRepo);
+            provider.updateAuth(authToken: auth.token, userId: auth.userId);
+            return provider;
+          },
         ),
         ChangeNotifierProvider<CartProvider>(
           create: (_) => CartProvider(),
         ),
-        ChangeNotifierProvider<OrdersProvider>(
-          create: (_) => OrdersProvider(repository: resolvedOrderRepo),
+        ChangeNotifierProxyProvider<AuthProvider, OrdersProvider>(
+          create: (_) => OrdersProvider(
+            repository: resolvedOrderRepo,
+            authToken: initialSession?.token,
+          ),
+          update: (_, auth, previous) {
+            final provider =
+                previous ?? OrdersProvider(repository: resolvedOrderRepo);
+            provider.updateAuth(authToken: auth.token);
+            return provider;
+          },
         ),
       ],
       child: Consumer<AuthProvider>(

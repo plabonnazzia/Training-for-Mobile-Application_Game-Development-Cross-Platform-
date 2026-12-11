@@ -13,10 +13,21 @@ class ProductsProvider extends ChangeNotifier {
         _items = initialItems ?? MockProductRepository().fetchSyncInitial();
 
   final ProductRepository _repository;
-  final String? authToken;
-  final String? userId;
+  String? authToken;
+  String? userId;
   List<Product> _items;
   bool _isLoading = false;
+
+  void updateAuth({String? authToken, String? userId}) {
+    final changed = this.authToken != authToken || this.userId != userId;
+    this.authToken = authToken;
+    this.userId = userId;
+    if (changed && authToken == null) {
+      _items = _repository is MockProductRepository
+          ? _repository.fetchSyncInitial()
+          : <Product>[];
+    }
+  }
 
   List<Product> get items => List.unmodifiable(_items);
 

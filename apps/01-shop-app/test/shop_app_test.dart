@@ -6,6 +6,7 @@ import 'package:dokan_shop_app/main.dart';
 import 'package:dokan_shop_app/models/http_exception.dart';
 import 'package:dokan_shop_app/models/order.dart';
 import 'package:dokan_shop_app/models/product.dart';
+import 'package:dokan_shop_app/providers/auth_provider.dart';
 import 'package:dokan_shop_app/providers/cart_provider.dart';
 import 'package:dokan_shop_app/providers/orders_provider.dart';
 import 'package:dokan_shop_app/providers/products_provider.dart';
@@ -137,6 +138,24 @@ void main() {
       );
       expect(provider.items.length, 1);
       expect(provider.findById('p1').title, 'Jamdani Tote Bag v2');
+    });
+
+    test('AuthProvider persists session for tryAutoLogin and clears on logout',
+        () async {
+      SharedPreferences.setMockInitialValues({});
+      final auth = AuthProvider();
+      await auth.loginDemo();
+      expect(auth.isAuth, isTrue);
+      expect(auth.token, 'demo-token-dokan');
+
+      final restored = AuthProvider();
+      final ok = await restored.tryAutoLogin();
+      expect(ok, isTrue);
+      expect(restored.userId, 'demo-user');
+
+      await restored.logout();
+      expect(restored.isAuth, isFalse);
+      expect(restored.token, isNull);
     });
   });
 
@@ -322,6 +341,19 @@ void main() {
 
       expect(find.textContaining('Could not load orders:'), findsOneWidget);
       expect(find.text('Retry'), findsOneWidget);
+    });
+
+    testWidgets('Drawer Logout returns user to AuthScreen', (tester) async {
+      await tester.pumpWidget(DokanApp(initialSession: AuthSession.demo()));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pumpAndSettle();
+      expect(find.text('demo@dokan.local'), findsOneWidget);
+
+      await tester.tap(find.text('Logout'));
+      await tester.pumpAndSettle();
+      expect(find.text('Login'), findsOneWidget);
     });
   });
 }

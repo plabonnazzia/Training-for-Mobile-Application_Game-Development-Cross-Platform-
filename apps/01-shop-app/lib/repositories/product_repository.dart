@@ -70,7 +70,7 @@ class MockProductRepository implements ProductRepository {
     String? authToken,
     bool filterByUser = false,
   }) async {
-    final userId = authToken ?? 'demo-user';
+    final userId = _resolveMockUser(authToken);
     final favs = _favoritesByUser[userId] ?? const <String>{};
     final filtered = filterByUser
         ? _items.where((p) => p.ownerId == userId)
@@ -80,13 +80,22 @@ class MockProductRepository implements ProductRepository {
         .toList();
   }
 
+  String _resolveMockUser(String? authToken) {
+    if (authToken == null ||
+        authToken.isEmpty ||
+        authToken == 'demo-token-dokan') {
+      return 'demo-user';
+    }
+    return authToken;
+  }
+
   @override
   Future<Product> createProduct(Product product, {String? authToken}) async {
     final created = product.copyWith(
       id: product.id.isEmpty
           ? 'p-${DateTime.now().microsecondsSinceEpoch}'
           : product.id,
-      ownerId: authToken ?? product.ownerId,
+      ownerId: _resolveMockUser(authToken),
     );
     _items.add(created);
     return created.copyWith();
@@ -117,7 +126,7 @@ class MockProductRepository implements ProductRepository {
     bool isFavorite, {
     String? authToken,
   }) async {
-    final userId = authToken ?? 'demo-user';
+    final userId = _resolveMockUser(authToken);
     final favs = _favoritesByUser.putIfAbsent(userId, () => <String>{});
     if (isFavorite) {
       favs.add(id);

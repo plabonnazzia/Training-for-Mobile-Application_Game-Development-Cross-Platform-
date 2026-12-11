@@ -1,0 +1,20 @@
+name: day_08_debugging_devtools
+description: Day 08 demo contrasting 3 deliberate Flutter bugs (overflow, null error, needless rebuilds) with their fixed versions.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

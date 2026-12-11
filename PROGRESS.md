@@ -1,0 +1,75 @@
+# Progress Tracker
+
+> **Resumption Rule:** Read this file and continue from the next unchecked item.
+> **Honesty Rule:** Boxes are checked and commands are logged **only** after real execution on this machine.
+
+## Phase Checklist
+
+- [x] **Phase 0**: Pre-flight toolchain verification & 10-line plan
+- [x] **Phase 1**: Scaffolding (`README.md`, `LICENSE`, `CONTRIBUTING.md`, `.gitignore`, `scripts/verify.sh`, `docs/*`, `screenshots/README.md`) + Days 01–11
+- [ ] **Phase 2**: Days 12–31 + Capstone C0 (`apps/00-dart-fundamentals`)
+- [ ] **Phase 3**: Days 32–37 + Capstone C2 (`apps/02-news-reader`) + Capstone C3 (`apps/03-weather-bd`)
+- [ ] **Phase 4**: Capstone C1 (`apps/01-shop-app`) core — Days 38–40
+- [ ] **Phase 5**: Days 41–45 + `backend/mock-api`
+- [ ] **Phase 6**: Days 46–50 + Hind Siliguri font + `en`/`bn` l10n + dark mode + accessibility
+- [ ] **Phase 7**: Capstone C4 (`apps/04-hisab-khata`) + expanded tests + `docs/decisions.md` + DoD Audit #1
+- [ ] **Phase 8**: GitHub Actions workflows (`ci.yml`, `pages.yml`, `release.yml`) + final `README.md` + `scripts/verify.sh` + Web/target build + DoD Audit #2
+- [ ] **Phase 9**: Final `PROGRESS.md` + `v1.0.0` local tag + `../flutter-mobile-app-50-days-with-git.zip` & `../flutter-mobile-app-50-days-clean.zip`
+
+---
+
+## Daily Modules Checklist (Days 01–50)
+
+- [x] Day 01: `day-01-introduction-macos-setup` (theory + checklist)
+- [x] Day 02: `day-02-windows-setup-material` (theory + checklist)
+- [x] Day 03: `day-03-widget-tree-build` (demo + widget test)
+- [x] Day 04: `day-04-material-scaffold-appbar` (demo + widget test)
+- [x] Day 05: `day-05-buttons-text-animations` (demo + widget test)
+- [x] Day 06: `day-06-gestures-slivers-hot-reload` (demo + widget test)
+- [x] Day 07: `day-07-running-on-devices` (theory + checklist + demo + widget test)
+- [x] Day 08: `day-08-debugging-devtools` (theory + checklist + demo + 3 widget tests)
+- [x] Day 09: `day-09-containers-images-icons` (demo + widget test)
+- [x] Day 10: `day-10-row-column-listview` (demo + widget test)
+- [x] Day 11: `day-11-listview-builder-inkwell` (demo + widget test)
+- [ ] Days 12–26: Lesson demos (`day-12-stateless-stateful` .. `day-26-mediaquery-adaptive-widgets`)
+- [ ] Days 27–31: Dart days (`day-27-future` .. `day-31-models-json`)
+- [ ] Days 32–35: News app days (`day-32-remote-data-news` .. `day-35-news-ontap`)
+- [ ] Days 36–37: Lesson demos (`day-36-gridview-hero`, `day-37-stack-alertdialog`)
+- [ ] Days 38–49: Shop app days (`day-38-shop-planning-provider-intro` .. `day-49-fade-hero-slivers-transitions`)
+- [ ] Day 50: `day-50-publishing` (theory + checklist)
+
+---
+
+## Capstones & Backend Checklist
+
+- [ ] **C0** (`apps/00-dart-fundamentals` — DartKit, >= 12 tests)
+- [ ] **C1** (`apps/01-shop-app` — Dokan, >= 20 tests)
+- [ ] **C2** (`apps/02-news-reader` — Khobor, >= 8 tests)
+- [ ] **C3** (`apps/03-weather-bd` — Abohawa BD, >= 8 tests)
+- [ ] **C4** (`apps/04-hisab-khata` — Hisab Khata, >= 10 tests)
+- [ ] **Backend** (`backend/mock-api` — Express + JSON store + `npm test`)
+
+---
+
+## Platform Matrix
+
+| Platform | Status | Notes |
+|---|---|---|
+| Android | not tried | Android SDK not installed in this Linux container (`flutter doctor`) |
+| iOS | not tried | Requires macOS + Xcode |
+| Web | not tried | Planned `flutter build web` check in Phase 8 |
+| Windows | not tried | Not on Windows |
+| macOS | not tried | Not on macOS |
+| Linux | not tried | Linux GTK/Clang toolchain not installed in this container (`flutter doctor`) |
+
+---
+
+## Command Execution Log
+
+| Phase | Command | Result | Details |
+|---|---|---|---|
+| 0 | `flutter --version && flutter doctor` (initial) | Failed (exit 127) | `flutter: command not found`; installed Flutter `3.50.3` / Dart `3.14.3` into `/var/tmp/flutter` after `continue` |
+| 1 | `flutter --version && flutter doctor` | Pass (exit 0) | Flutter `3.50.3` stable, Dart `3.14.3`; Android/Chrome/Linux native toolchains absent in container |
+| 1 | `./scripts/verify.sh` (run 1) | Timeout | `day-03`, `04`, `07`, `08` passed; `day-06` unused import + gesture disambiguation delay; `day-09` Row overflow |
+| 1 | `./scripts/verify.sh` (run 2) | Fail (exit 1) | `day-10` hit transient compiler OOM; `day-11` had unused import warning; 8/9 passed |
+| 1 | `./scripts/verify.sh` (run 3) | **PASS (exit 0)** | **9/9 passed** (`day-03` .. `day-11`: `flutter pub get`, `flutter analyze`, `flutter test -j 1`, 0 issues) |

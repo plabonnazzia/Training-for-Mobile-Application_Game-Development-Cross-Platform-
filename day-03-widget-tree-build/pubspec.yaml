@@ -1,0 +1,20 @@
+name: day_03_widget_tree_build
+description: Day 03 demo illustrating Widget Tree, Element Tree, build() frequency, and const vs non-const children.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

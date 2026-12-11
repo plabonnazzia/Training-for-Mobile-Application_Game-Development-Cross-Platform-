@@ -1,0 +1,39 @@
+# Capstone Portfolio Definition of Done (DoD)
+
+All 5 capstone projects (**1 pure Dart CLI + 4 Flutter apps**) are tracked below. A box is checked **only** after the artifact has been implemented, verified, and audited in this repository.
+
+## Portfolio Overview
+
+| ID | Folder | Type | Name | Origin | Days Covered | Min Tests |
+|----|--------|------|------|--------|--------------|-----------|
+| C0 | `apps/00-dart-fundamentals` | Pure Dart CLI | DartKit | My own capstone built from outline days 27–31 topics | 27–31 | >= 12 |
+| C1 | `apps/01-shop-app` | Flutter (Flagship) | Dokan | FOLLOWS outline (eCommerce practical sessions) | 38–49 | >= 20 |
+| C2 | `apps/02-news-reader` | Flutter | Khobor | FOLLOWS outline (News API, `url_launcher`, `Hero`) | 32–35, 36 | >= 8 |
+| C3 | `apps/03-weather-bd` | Flutter | Abohawa BD | MY EXTENSION (not in outline) | 27–32 ext | >= 8 |
+| C4 | `apps/04-hisab-khata` | Flutter | Hisab Khata | MY EXTENSION (not in outline) | 12–26, 39–42 ext | >= 10 |
+
+Support service: `backend/mock-api` (Node + Express) supporting C1 (`apps/01-shop-app`) for Days 43–47.
+
+---
+
+## Definition of Done Checklist
+
+| DoD Criterion | C0 (`DartKit`) | C1 (`Dokan`) | C2 (`Khobor`) | C3 (`Abohawa BD`) | C4 (`Hisab Khata`) |
+|---|---|---|---|---|---|
+| 1. Complete README (Purpose, Origin, Features, Days, Run, Architecture, Limitations, Screenshots, Case Study) | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 2. Runs with NO API keys (bundled sample data) + `.env.example` present (no `.env`) | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 3. Analyzer clean (`dart analyze` / `flutter analyze` with `lints` / `flutter_lints`) | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 4. Minimum tests passing (C0 >= 12, C1 >= 20, C2 >= 8, C3 >= 8, C4 >= 10) | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 5. No live network in unit/widget tests (fakes / `MockClient`) | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 6. Covered by `scripts/verify.sh` and CI workflow | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 7. Screenshots listed in `screenshots/README.md` (no fake images) | [ ] | [ ] | [ ] | [ ] | [ ] |
+| 8. Accessibility basics (`Semantics` labels on icon buttons, >=48dp tap targets; N/A for CLI C0) | N/A | [ ] | [ ] | [ ] | [ ] |
+| 9. Listed in root `README.md` apps table and `docs/curriculum-map.md` | [ ] | [ ] | [ ] | [ ] | [ ] |
+
+---
+
+## Audit Log
+
+- **Phase 1 (Scaffold)**: Tracker created; no capstone applications built yet.
+- **Audit #1 (Planned Phase 7)**: Initial verification after C4 and expanded C1 tests.
+- **Audit #2 (Planned Phase 8)**: Final pre-packaging audit after `scripts/verify.sh` and `flutter build web`.

@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import 'config/app_config.dart';
 import 'providers/cart_provider.dart';
 import 'providers/orders_provider.dart';
 import 'providers/products_provider.dart';
+import 'repositories/order_repository.dart';
+import 'repositories/product_repository.dart';
 import 'screens/cart_screen.dart';
 import 'screens/edit_product_screen.dart';
 import 'screens/orders_screen.dart';
@@ -16,14 +19,28 @@ void main() {
 }
 
 class DokanApp extends StatelessWidget {
-  const DokanApp({super.key});
+  const DokanApp({
+    super.key,
+    this.productRepository,
+    this.orderRepository,
+  });
+
+  final ProductRepository? productRepository;
+  final OrderRepository? orderRepository;
+
+  ProductRepository _resolveProductRepository() {
+    if (productRepository != null) return productRepository!;
+    if (AppConfig.useMock) return MockProductRepository();
+    return HttpProductRepository(baseUrl: AppConfig.apiBaseUrl);
+  }
 
   @override
   Widget build(BuildContext context) {
+    final resolvedProductRepo = _resolveProductRepository();
     return MultiProvider(
       providers: [
         ChangeNotifierProvider<ProductsProvider>(
-          create: (_) => ProductsProvider(),
+          create: (_) => ProductsProvider(repository: resolvedProductRepo),
         ),
         ChangeNotifierProvider<CartProvider>(
           create: (_) => CartProvider(),

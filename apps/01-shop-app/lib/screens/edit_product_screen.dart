@@ -25,6 +25,7 @@ class _EditProductScreenState extends State<EditProductScreen> {
   final _imageUrlController = TextEditingController();
 
   bool _isInit = false;
+  bool _isSaving = false;
   String? _editingId;
 
   @override
@@ -77,8 +78,9 @@ class _EditProductScreenState extends State<EditProductScreen> {
         uri.host.isNotEmpty;
   }
 
-  void _saveForm() {
+  Future<void> _saveForm() async {
     if (!(_formKey.currentState?.validate() ?? false)) return;
+    setState(() => _isSaving = true);
     final provider = context.read<ProductsProvider>();
     final product = Product(
       id: _editingId ?? 'p-${DateTime.now().microsecondsSinceEpoch}',
@@ -87,12 +89,35 @@ class _EditProductScreenState extends State<EditProductScreen> {
       price: double.parse(_priceController.text.trim()),
       imageUrl: _imageUrlController.text.trim(),
     );
-    if (_editingId == null) {
-      provider.addProductLocal(product);
-    } else {
-      provider.updateProductLocal(_editingId!, product);
+    try {
+      if (_editingId == null) {
+        await provider.addProduct(product);
+      } else {
+        await provider.updateProduct(_editingId!, product);
+      }
+      if (mounted) {
+        Navigator.of(context).pop();
+      }
+    } catch (error) {
+      if (!mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (dialogContext) => AlertDialog(
+          title: const Text('An error occurred'),
+          content: Text('Could not save product: $error'),
+          actions: [
+            FilledButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: const Text('Okay'),
+            ),
+          ],
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isSaving = false);
+      }
     }
-    Navigator.of(context).pop();
   }
 
   @override
@@ -114,7 +139,9 @@ class _EditProductScreenState extends State<EditProductScreen> {
           ),
         ],
       ),
-      body: Center(
+      body: _isSaving
+          ? const Center(child: CircularProgressIndicator())
+          : Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 640),
           child: Form(

@@ -41,4 +41,9 @@ This document captures key technical decisions, trade-offs, and package compatib
 | `flutter_localizations` | Material/Cupertino delegates for `en` & `bn` | Android, iOS, Web, Windows, macOS, Linux | Standard Flutter SDK localization |
 | `flutter_lints` / `lints` | Static analysis rules | All Dart/Flutter targets | Standard lint enforcement |
 
+## ADR-007: Dedicated `OrderRepository` Alongside `ProductRepository` & `AuthRepository`
+- **Context**: C1 (`apps/01-shop-app`) could either place order endpoints inside `ProductRepository` or isolate them in a dedicated `OrderRepository`.
+- **Decision**: Separated `OrderRepository` (`lib/repositories/order_repository.dart`) from `ProductRepository` and `AuthRepository`.
+- **Consequence**: Keeps each repository small, single-purpose, and independently mockable in provider and widget tests.
+
 *(Additional packages, if any are introduced in later phases, will be logged here with a one-line justification.)*

@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:dokan_shop_app/main.dart';
 import 'package:dokan_shop_app/models/http_exception.dart';
@@ -8,6 +9,7 @@ import 'package:dokan_shop_app/models/product.dart';
 import 'package:dokan_shop_app/providers/cart_provider.dart';
 import 'package:dokan_shop_app/providers/orders_provider.dart';
 import 'package:dokan_shop_app/providers/products_provider.dart';
+import 'package:dokan_shop_app/repositories/auth_repository.dart';
 import 'package:dokan_shop_app/repositories/order_repository.dart';
 import 'package:dokan_shop_app/repositories/product_repository.dart';
 import 'package:dokan_shop_app/utils/currency_formatter.dart';
@@ -139,9 +141,38 @@ void main() {
   });
 
   group('Shop UI widget tests', () {
-    testWidgets('ProductsOverviewScreen displays grid and opens product detail',
+    setUp(() {
+      SharedPreferences.setMockInitialValues({});
+    });
+
+    testWidgets('AuthScreen validates, logs in, and handles auth errors',
         (tester) async {
       await tester.pumpWidget(const DokanApp());
+      await tester.pumpAndSettle();
+
+      expect(find.text('Login'), findsOneWidget);
+
+      await tester.enterText(
+        find.byType(TextFormField).at(0),
+        'fail@test.com',
+      );
+      await tester.enterText(find.byType(TextFormField).at(1), 'secret123');
+      await tester.tap(find.text('Login'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Authentication Failed'), findsOneWidget);
+      await tester.tap(find.text('Okay'));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Demo Login'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Jamdani Tote Bag'), findsOneWidget);
+    });
+
+    testWidgets('ProductsOverviewScreen displays grid and opens product detail',
+        (tester) async {
+      await tester.pumpWidget(DokanApp(initialSession: AuthSession.demo()));
 
       expect(find.text('Dokan'), findsOneWidget);
       expect(find.text('Jamdani Tote Bag'), findsOneWidget);
@@ -160,7 +191,7 @@ void main() {
 
     testWidgets('Favorite toggle via Consumer updates favorites filter',
         (tester) async {
-      await tester.pumpWidget(const DokanApp());
+      await tester.pumpWidget(DokanApp(initialSession: AuthSession.demo()));
 
       await tester.tap(find.byIcon(Icons.favorite_border).first);
       await tester.pump();
@@ -178,7 +209,7 @@ void main() {
     testWidgets(
         'Adding to cart, placing order, and viewing expandable order card',
         (tester) async {
-      await tester.pumpWidget(const DokanApp());
+      await tester.pumpWidget(DokanApp(initialSession: AuthSession.demo()));
 
       await tester.tap(find.byIcon(Icons.add_shopping_cart).first);
       await tester.pump();
@@ -215,7 +246,7 @@ void main() {
     testWidgets(
         'EditProductScreen validates all inputs and creates a new product',
         (tester) async {
-      await tester.pumpWidget(const DokanApp());
+      await tester.pumpWidget(DokanApp(initialSession: AuthSession.demo()));
 
       await tester.tap(find.byIcon(Icons.menu));
       await tester.pumpAndSettle();
@@ -249,7 +280,10 @@ void main() {
     testWidgets('Pull-to-refresh and optimistic delete rollback UI',
         (tester) async {
       await tester.pumpWidget(
-        DokanApp(productRepository: _FailingDeleteRepo()),
+        DokanApp(
+          initialSession: AuthSession.demo(),
+          productRepository: _FailingDeleteRepo(),
+        ),
       );
       await tester.pumpAndSettle();
 
@@ -274,7 +308,10 @@ void main() {
     testWidgets('OrdersScreen FutureBuilder renders error state and Retry button',
         (tester) async {
       await tester.pumpWidget(
-        DokanApp(orderRepository: _FailingOrderRepo()),
+        DokanApp(
+          initialSession: AuthSession.demo(),
+          orderRepository: _FailingOrderRepo(),
+        ),
       );
       await tester.pumpAndSettle();
 

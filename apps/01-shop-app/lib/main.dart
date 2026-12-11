@@ -34,9 +34,16 @@ class DokanApp extends StatelessWidget {
     return HttpProductRepository(baseUrl: AppConfig.apiBaseUrl);
   }
 
+  OrderRepository _resolveOrderRepository() {
+    if (orderRepository != null) return orderRepository!;
+    if (AppConfig.useMock) return MockOrderRepository();
+    return HttpOrderRepository(baseUrl: AppConfig.apiBaseUrl);
+  }
+
   @override
   Widget build(BuildContext context) {
     final resolvedProductRepo = _resolveProductRepository();
+    final resolvedOrderRepo = _resolveOrderRepository();
     return MultiProvider(
       providers: [
         ChangeNotifierProvider<ProductsProvider>(
@@ -46,7 +53,7 @@ class DokanApp extends StatelessWidget {
           create: (_) => CartProvider(),
         ),
         ChangeNotifierProvider<OrdersProvider>(
-          create: (_) => OrdersProvider(),
+          create: (_) => OrdersProvider(repository: resolvedOrderRepo),
         ),
       ],
       child: MaterialApp(

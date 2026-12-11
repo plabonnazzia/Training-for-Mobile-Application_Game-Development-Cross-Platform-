@@ -31,30 +31,19 @@ class CartScreen extends StatelessWidget {
                     children: [
                       const Text(
                         'Total',
-                        style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.w600,
+                        ),
                       ),
                       const Spacer(),
                       Chip(
-                        label: Text(CurrencyFormatter.formatBdt(cart.totalAmount)),
+                        label: Text(
+                          CurrencyFormatter.formatBdt(cart.totalAmount),
+                        ),
                       ),
                       const SizedBox(width: 8),
-                      FilledButton(
-                        onPressed: items.isEmpty
-                            ? null
-                            : () {
-                                context.read<OrdersProvider>().addOrder(
-                                      items,
-                                      cart.totalAmount,
-                                    );
-                                cart.clear();
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  const SnackBar(
-                                    content: Text('Order placed!'),
-                                  ),
-                                );
-                              },
-                        child: const Text('Order Now'),
-                      ),
+                      _OrderNowButton(cart: cart),
                     ],
                   ),
                 ),
@@ -74,6 +63,59 @@ class CartScreen extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _OrderNowButton extends StatefulWidget {
+  const _OrderNowButton({required this.cart});
+
+  final CartProvider cart;
+
+  @override
+  State<_OrderNowButton> createState() => _OrderNowButtonState();
+}
+
+class _OrderNowButtonState extends State<_OrderNowButton> {
+  bool _isPlacing = false;
+
+  Future<void> _placeOrder() async {
+    setState(() => _isPlacing = true);
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      await context.read<OrdersProvider>().addOrder(
+            widget.cart.items.values.toList(),
+            widget.cart.totalAmount,
+          );
+      widget.cart.clear();
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(const SnackBar(content: Text('Order placed!')));
+    } catch (error) {
+      messenger
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          SnackBar(content: Text('Order failed: $error')),
+        );
+    } finally {
+      if (mounted) {
+        setState(() => _isPlacing = false);
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final disabled = widget.cart.items.isEmpty || _isPlacing;
+    return FilledButton(
+      onPressed: disabled ? null : _placeOrder,
+      child: _isPlacing
+          ? const SizedBox(
+              width: 18,
+              height: 18,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            )
+          : const Text('Order Now'),
     );
   }
 }

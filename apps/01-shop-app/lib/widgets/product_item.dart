@@ -47,8 +47,19 @@ class ProductItem extends StatelessWidget {
                       item.isFavorite ? Icons.favorite : Icons.favorite_border,
                       color: item.isFavorite ? Colors.redAccent : Colors.white,
                     ),
-                    onPressed: () {
-                      productsProvider.toggleFavoriteLocal(item.id);
+                    onPressed: () async {
+                      final messenger = ScaffoldMessenger.of(context);
+                      try {
+                        await productsProvider.toggleFavoriteStatus(item.id);
+                      } catch (_) {
+                        messenger
+                          ..hideCurrentSnackBar()
+                          ..showSnackBar(
+                            const SnackBar(
+                              content: Text('Could not update favorite.'),
+                            ),
+                          );
+                      }
                     },
                   ),
                 ),

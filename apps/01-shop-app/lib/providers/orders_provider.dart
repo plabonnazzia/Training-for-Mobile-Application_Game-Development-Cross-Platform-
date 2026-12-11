@@ -2,23 +2,35 @@ import 'package:flutter/foundation.dart';
 
 import '../models/cart_item.dart';
 import '../models/order.dart';
+import '../repositories/order_repository.dart';
 
 class OrdersProvider extends ChangeNotifier {
-  final List<OrderItem> _orders = <OrderItem>[];
+  OrdersProvider({
+    OrderRepository? repository,
+    this.authToken,
+    List<OrderItem>? initialOrders,
+  })  : _repository = repository ?? MockOrderRepository(),
+        _orders = initialOrders ?? <OrderItem>[];
+
+  final OrderRepository _repository;
+  final String? authToken;
+  List<OrderItem> _orders;
 
   List<OrderItem> get orders => List.unmodifiable(_orders);
 
-  void addOrder(List<CartItem> cartProducts, double total) {
+  Future<void> fetchAndSetOrders() async {
+    _orders = await _repository.fetchOrders(authToken: authToken);
+    notifyListeners();
+  }
+
+  Future<void> addOrder(List<CartItem> cartProducts, double total) async {
     if (cartProducts.isEmpty) return;
-    _orders.insert(
-      0,
-      OrderItem(
-        id: 'ord-${DateTime.now().microsecondsSinceEpoch}',
-        amount: total,
-        products: List<CartItem>.from(cartProducts),
-        dateTime: DateTime.now().toUtc(),
-      ),
+    final created = await _repository.createOrder(
+      products: cartProducts,
+      amount: total,
+      authToken: authToken,
     );
+    _orders.insert(0, created);
     notifyListeners();
   }
 }

@@ -3,10 +3,12 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:dokan_shop_app/main.dart';
 import 'package:dokan_shop_app/models/http_exception.dart';
+import 'package:dokan_shop_app/models/order.dart';
 import 'package:dokan_shop_app/models/product.dart';
 import 'package:dokan_shop_app/providers/cart_provider.dart';
 import 'package:dokan_shop_app/providers/orders_provider.dart';
 import 'package:dokan_shop_app/providers/products_provider.dart';
+import 'package:dokan_shop_app/repositories/order_repository.dart';
 import 'package:dokan_shop_app/repositories/product_repository.dart';
 import 'package:dokan_shop_app/utils/currency_formatter.dart';
 
@@ -14,6 +16,22 @@ class _FailingDeleteRepo extends MockProductRepository {
   @override
   Future<void> deleteProduct(String id, {String? authToken}) async {
     throw const AppHttpException('Delete rejected by server', statusCode: 500);
+  }
+
+  @override
+  Future<void> toggleFavorite(
+    String id,
+    bool isFavorite, {
+    String? authToken,
+  }) async {
+    throw const AppHttpException('Favorite update rejected', statusCode: 500);
+  }
+}
+
+class _FailingOrderRepo extends MockOrderRepository {
+  @override
+  Future<List<OrderItem>> fetchOrders({String? authToken}) async {
+    throw const AppHttpException('Orders unavailable', statusCode: 503);
   }
 }
 
@@ -47,14 +65,40 @@ void main() {
       expect(cart.totalAmount, 0);
     });
 
-    test('OrdersProvider records non-empty cart orders newest-first', () {
+    test('OrdersProvider records non-empty cart orders newest-first',
+        () async {
       final orders = OrdersProvider();
       final cart = CartProvider()
         ..addItem(productId: 'p1', title: 'Tote Bag', price: 1000);
 
-      orders.addOrder(cart.items.values.toList(), cart.totalAmount);
+      await orders.addOrder(cart.items.values.toList(), cart.totalAmount);
       expect(orders.orders.length, 1);
       expect(orders.orders.first.amount, 1000);
+
+      await orders.fetchAndSetOrders();
+      expect(orders.orders.length, 1);
+    });
+
+    test('ProductsProvider rolls back favorite toggle when HTTP fails',
+        () async {
+      final provider = ProductsProvider(
+        repository: _FailingDeleteRepo(),
+        initialItems: [
+          Product(
+            id: 'p1',
+            title: 'Jamdani Tote Bag',
+            description: 'Handwoven cotton tote.',
+            price: 1250,
+            imageUrl: 'https://picsum.photos/seed/dokan1/400/300',
+          ),
+        ],
+      );
+
+      await expectLater(
+        () => provider.toggleFavoriteStatus('p1'),
+        throwsA(isA<AppHttpException>()),
+      );
+      expect(provider.findById('p1').isFavorite, isFalse);
     });
 
     test('ProductsProvider updates product and rolls back failed delete',
@@ -225,6 +269,22 @@ void main() {
 
       expect(find.text('Deleting failed!'), findsOneWidget);
       expect(find.text('Jamdani Tote Bag'), findsOneWidget);
+    });
+
+    testWidgets('OrdersScreen FutureBuilder renders error state and Retry button',
+        (tester) async {
+      await tester.pumpWidget(
+        DokanApp(orderRepository: _FailingOrderRepo()),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Orders'));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('Could not load orders:'), findsOneWidget);
+      expect(find.text('Retry'), findsOneWidget);
     });
   });
 }

@@ -32,6 +32,7 @@ This document captures key technical decisions, trade-offs, and package compatib
 | Package | Purpose | Supported Platforms (pub.dev) | Justification |
 |---|---|---|---|
 | `material_ui` | Material 3 widgets (`MaterialApp`, `Scaffold`, etc.) | Android, iOS, Web, Windows, macOS, Linux | Required in Flutter 3.47+/3.50+ where `package:flutter/material.dart` is deprecated |
+| `cupertino_ui` | Cupertino widgets (`CupertinoButton`, `CupertinoAlertDialog`) | Android, iOS, Web, Windows, macOS, Linux | Required in Flutter 3.47+/3.50+ for adaptive Apple UI alongside `material_ui` |
 | `provider` | State management (`ChangeNotifier`, `ChangeNotifierProxyProvider`) | Android, iOS, Web, Windows, macOS, Linux | Core outline package |
 | `http` | REST calls & `MockClient` testing | Android, iOS, Web, Windows, macOS, Linux | Core outline package |
 | `shared_preferences` | Local key-value persistence | Android, iOS, Web, Windows, macOS, Linux | Cross-platform persistence |

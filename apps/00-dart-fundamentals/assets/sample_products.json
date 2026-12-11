@@ -1,0 +1,14 @@
+[
+  {
+    "id": "p1",
+    "title": "Mechanical Keyboard",
+    "price": 4200.0,
+    "inStock": true
+  },
+  {
+    "id": "p2",
+    "title": "USB-C Hub",
+    "price": 1450.5,
+    "inStock": false
+  }
+]

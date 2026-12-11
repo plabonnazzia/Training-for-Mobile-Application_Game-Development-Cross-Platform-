@@ -1,0 +1,21 @@
+name: day_26_mediaquery_adaptive_widgets
+description: Day 26 demo featuring a MediaQuery inspector, Switch.adaptive, adaptive dialog helper, and custom adaptive button.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  cupertino_ui: ^1.1.0
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

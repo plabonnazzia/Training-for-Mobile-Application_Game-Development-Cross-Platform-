@@ -1,0 +1,20 @@
+name: day_25_orientation_landscape
+description: Day 25 demo covering SystemChrome orientation preferences and alternative portrait vs landscape layouts.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

@@ -7,7 +7,7 @@
 
 - [x] **Phase 0**: Pre-flight toolchain verification & 10-line plan
 - [x] **Phase 1**: Scaffolding (`README.md`, `LICENSE`, `CONTRIBUTING.md`, `.gitignore`, `scripts/verify.sh`, `docs/*`, `screenshots/README.md`) + Days 01–11
-- [ ] **Phase 2**: Days 12–31 + Capstone C0 (`apps/00-dart-fundamentals`)
+- [x] **Phase 2**: Days 12–31 + Capstone C0 (`apps/00-dart-fundamentals`)
 - [ ] **Phase 3**: Days 32–37 + Capstone C2 (`apps/02-news-reader`) + Capstone C3 (`apps/03-weather-bd`)
 - [ ] **Phase 4**: Capstone C1 (`apps/01-shop-app`) core — Days 38–40
 - [ ] **Phase 5**: Days 41–45 + `backend/mock-api`
@@ -31,8 +31,8 @@
 - [x] Day 09: `day-09-containers-images-icons` (demo + widget test)
 - [x] Day 10: `day-10-row-column-listview` (demo + widget test)
 - [x] Day 11: `day-11-listview-builder-inkwell` (demo + widget test)
-- [ ] Days 12–26: Lesson demos (`day-12-stateless-stateful` .. `day-26-mediaquery-adaptive-widgets`)
-- [ ] Days 27–31: Dart days (`day-27-future` .. `day-31-models-json`)
+- [x] Days 12–26: Lesson demos (`day-12-stateless-stateful` .. `day-26-mediaquery-adaptive-widgets`)
+- [x] Days 27–31: Dart days (`day-27-future` .. `day-31-models-json`)
 - [ ] Days 32–35: News app days (`day-32-remote-data-news` .. `day-35-news-ontap`)
 - [ ] Days 36–37: Lesson demos (`day-36-gridview-hero`, `day-37-stack-alertdialog`)
 - [ ] Days 38–49: Shop app days (`day-38-shop-planning-provider-intro` .. `day-49-fade-hero-slivers-transitions`)
@@ -42,7 +42,7 @@
 
 ## Capstones & Backend Checklist
 
-- [ ] **C0** (`apps/00-dart-fundamentals` — DartKit, >= 12 tests)
+- [x] **C0** (`apps/00-dart-fundamentals` — DartKit, >= 12 tests; 14 passed)
 - [ ] **C1** (`apps/01-shop-app` — Dokan, >= 20 tests)
 - [ ] **C2** (`apps/02-news-reader` — Khobor, >= 8 tests)
 - [ ] **C3** (`apps/03-weather-bd` — Abohawa BD, >= 8 tests)
@@ -73,3 +73,5 @@
 | 1 | `./scripts/verify.sh` (run 1) | Timeout | `day-03`, `04`, `07`, `08` passed; `day-06` unused import + gesture disambiguation delay; `day-09` Row overflow |
 | 1 | `./scripts/verify.sh` (run 2) | Fail (exit 1) | `day-10` hit transient compiler OOM; `day-11` had unused import warning; 8/9 passed |
 | 1 | `./scripts/verify.sh` (run 3) | **PASS (exit 0)** | **9/9 passed** (`day-03` .. `day-11`: `flutter pub get`, `flutter analyze`, `flutter test -j 1`, 0 issues) |
+| 2 | `dart pub get && dart analyze --fatal-infos && dart test` (`apps/00-dart-fundamentals`) | **PASS (exit 0)** | **14/14 tests passed**, 0 analyzer issues; CLI `help`, `fetch-news`, `parse`, and examples verified |
+| 2 | `./scripts/verify.sh` (Phase 2 full run, `TMPDIR=/var/tmp/ftmp`) | **PASS (exit 0)** | **25/25 passed** (`apps/00-dart-fundamentals` + `day-03` .. `day-26`), 0 issues |

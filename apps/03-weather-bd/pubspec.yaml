@@ -1,0 +1,23 @@
+name: abohawa_bd
+description: C3 (Abohawa BD) — Personal extension Flutter weather app for Bangladesh's 8 divisions using Open-Meteo and offline sample fallback.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.3.0
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/sample_weather.json

@@ -8,7 +8,7 @@
 - [x] **Phase 0**: Pre-flight toolchain verification & 10-line plan
 - [x] **Phase 1**: Scaffolding (`README.md`, `LICENSE`, `CONTRIBUTING.md`, `.gitignore`, `scripts/verify.sh`, `docs/*`, `screenshots/README.md`) + Days 01–11
 - [x] **Phase 2**: Days 12–31 + Capstone C0 (`apps/00-dart-fundamentals`)
-- [ ] **Phase 3**: Days 32–37 + Capstone C2 (`apps/02-news-reader`) + Capstone C3 (`apps/03-weather-bd`)
+- [x] **Phase 3**: Days 32–37 + Capstone C2 (`apps/02-news-reader`) + Capstone C3 (`apps/03-weather-bd`)
 - [ ] **Phase 4**: Capstone C1 (`apps/01-shop-app`) core — Days 38–40
 - [ ] **Phase 5**: Days 41–45 + `backend/mock-api`
 - [ ] **Phase 6**: Days 46–50 + Hind Siliguri font + `en`/`bn` l10n + dark mode + accessibility
@@ -33,8 +33,8 @@
 - [x] Day 11: `day-11-listview-builder-inkwell` (demo + widget test)
 - [x] Days 12–26: Lesson demos (`day-12-stateless-stateful` .. `day-26-mediaquery-adaptive-widgets`)
 - [x] Days 27–31: Dart days (`day-27-future` .. `day-31-models-json`)
-- [ ] Days 32–35: News app days (`day-32-remote-data-news` .. `day-35-news-ontap`)
-- [ ] Days 36–37: Lesson demos (`day-36-gridview-hero`, `day-37-stack-alertdialog`)
+- [x] Days 32–35: News app days (`day-32-remote-data-news` .. `day-35-news-ontap`; tagged `news-day-32`..`news-day-35`)
+- [x] Days 36–37: Lesson demos (`day-36-gridview-hero`, `day-37-stack-alertdialog`)
 - [ ] Days 38–49: Shop app days (`day-38-shop-planning-provider-intro` .. `day-49-fade-hero-slivers-transitions`)
 - [ ] Day 50: `day-50-publishing` (theory + checklist)
 
@@ -44,8 +44,8 @@
 
 - [x] **C0** (`apps/00-dart-fundamentals` — DartKit, >= 12 tests; 14 passed)
 - [ ] **C1** (`apps/01-shop-app` — Dokan, >= 20 tests)
-- [ ] **C2** (`apps/02-news-reader` — Khobor, >= 8 tests)
-- [ ] **C3** (`apps/03-weather-bd` — Abohawa BD, >= 8 tests)
+- [x] **C2** (`apps/02-news-reader` — Khobor, >= 8 tests; 10 passed)
+- [x] **C3** (`apps/03-weather-bd` — Abohawa BD, >= 8 tests; 10 passed)
 - [ ] **C4** (`apps/04-hisab-khata` — Hisab Khata, >= 10 tests)
 - [ ] **Backend** (`backend/mock-api` — Express + JSON store + `npm test`)
 
@@ -75,3 +75,6 @@
 | 1 | `./scripts/verify.sh` (run 3) | **PASS (exit 0)** | **9/9 passed** (`day-03` .. `day-11`: `flutter pub get`, `flutter analyze`, `flutter test -j 1`, 0 issues) |
 | 2 | `dart pub get && dart analyze --fatal-infos && dart test` (`apps/00-dart-fundamentals`) | **PASS (exit 0)** | **14/14 tests passed**, 0 analyzer issues; CLI `help`, `fetch-news`, `parse`, and examples verified |
 | 2 | `./scripts/verify.sh` (Phase 2 full run, `TMPDIR=/var/tmp/ftmp`) | **PASS (exit 0)** | **25/25 passed** (`apps/00-dart-fundamentals` + `day-03` .. `day-26`), 0 issues |
+| 3 | `flutter analyze && flutter test -j 1` (`apps/02-news-reader`) | **PASS (exit 0)** | **10/10 tests passed**, 0 issues; tagged `news-day-32`..`news-day-35` |
+| 3 | `flutter analyze && flutter test -j 1` (`apps/03-weather-bd`) | **PASS (exit 0)** | **10/10 tests passed**, 0 issues (fixed list scroll test on day 7) |
+| 3 | `./scripts/verify.sh` (Phase 3 full run, `TMPDIR=/var/tmp/ftmp`) | **PASS (exit 0)** | **29/29 passed** (`apps/00,02,03` + `day-03`..`26,36,37`), 0 issues |

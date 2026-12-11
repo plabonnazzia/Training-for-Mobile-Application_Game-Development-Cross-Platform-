@@ -1,0 +1,20 @@
+name: day_37_stack_alertdialog
+description: Day 37 demo combining Stack/Positioned overlay badges with a two-button AlertDialog.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

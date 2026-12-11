@@ -1,0 +1,26 @@
+name: dokan_shop_app
+description: C1 (Dokan) — Flagship Flutter e-commerce capstone app built across Days 38-49.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  http: ^1.3.0
+  intl: ^0.20.0
+  material_ui: ^1.1.0
+  provider: ^6.1.2
+  shared_preferences: ^2.3.5
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

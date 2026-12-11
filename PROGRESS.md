@@ -11,7 +11,7 @@
 - [x] **Phase 3**: Days 32–37 + Capstone C2 (`apps/02-news-reader`) + Capstone C3 (`apps/03-weather-bd`)
 - [x] **Phase 4**: Capstone C1 (`apps/01-shop-app`) core — Days 38–40
 - [x] **Phase 5**: Days 41–45 + `backend/mock-api`
-- [ ] **Phase 6**: Days 46–50 + Hind Siliguri font + `en`/`bn` l10n + dark mode + accessibility
+- [x] **Phase 6**: Days 46–50 + Hind Siliguri font + `en`/`bn` l10n + dark mode + accessibility
 - [ ] **Phase 7**: Capstone C4 (`apps/04-hisab-khata`) + expanded tests + `docs/decisions.md` + DoD Audit #1
 - [ ] **Phase 8**: GitHub Actions workflows (`ci.yml`, `pages.yml`, `release.yml`) + final `README.md` + `scripts/verify.sh` + Web/target build + DoD Audit #2
 - [ ] **Phase 9**: Final `PROGRESS.md` + `v1.0.0` local tag + `../flutter-mobile-app-50-days-with-git.zip` & `../flutter-mobile-app-50-days-clean.zip`
@@ -35,15 +35,15 @@
 - [x] Days 27–31: Dart days (`day-27-future` .. `day-31-models-json`)
 - [x] Days 32–35: News app days (`day-32-remote-data-news` .. `day-35-news-ontap`; tagged `news-day-32`..`news-day-35`)
 - [x] Days 36–37: Lesson demos (`day-36-gridview-hero`, `day-37-stack-alertdialog`)
-- [ ] Days 38–49: Shop app days (`day-38-shop-planning-provider-intro` .. `day-49-fade-hero-slivers-transitions`) — *38–45 done (`shop-day-38`..`shop-day-45`), 46–49 pending*
-- [ ] Day 50: `day-50-publishing` (theory + checklist)
+- [x] Days 38–49: Shop app days (`day-38-shop-planning-provider-intro` .. `day-49-fade-hero-slivers-transitions`; tagged `shop-day-38`..`shop-day-49`)
+- [x] Day 50: `day-50-publishing` (theory + checklist)
 
 ---
 
 ## Capstones & Backend Checklist
 
 - [x] **C0** (`apps/00-dart-fundamentals` — DartKit, >= 12 tests; 14 passed)
-- [ ] **C1** (`apps/01-shop-app` — Dokan, >= 20 tests)
+- [x] **C1** (`apps/01-shop-app` — Dokan, >= 20 tests; 20 passed)
 - [x] **C2** (`apps/02-news-reader` — Khobor, >= 8 tests; 10 passed)
 - [x] **C3** (`apps/03-weather-bd` — Abohawa BD, >= 8 tests; 10 passed)
 - [ ] **C4** (`apps/04-hisab-khata` — Hisab Khata, >= 10 tests)
@@ -82,3 +82,4 @@
 | 5 | `npm test` (`backend/mock-api`) | **PASS (exit 0)** | **1/1 smoke test passed** (`/products`, `/auth/signup`, `/auth/login`, `/orders`, 401 check) |
 | 5 | `flutter analyze && flutter test -j 1` (`apps/01-shop-app`, Day 43 initial) | Fail (exit 1) | Caught 2 `prefer_initializing_formals` info lints in `ProductsProvider`; fixed immediately |
 | 5 | `flutter analyze && flutter test -j 1` (`apps/01-shop-app`, Days 41–45) | **PASS (exit 0)** | **11/11 tests passed**, 0 analyzer issues; tagged `shop-day-41`..`shop-day-45` |
+| 6 | `flutter gen-l10n && flutter analyze --no-pub && flutter test --no-pub -j 1` (`apps/01-shop-app`, Days 46–49) | **PASS (exit 0)** | **20/20 tests passed**, 0 analyzer issues; tagged `shop-day-46`..`shop-day-49`; `en`/`bn` l10n, Hind Siliguri OFL, dark mode verified |

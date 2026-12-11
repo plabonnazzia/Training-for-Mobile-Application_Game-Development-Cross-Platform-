@@ -12,7 +12,7 @@
 - [x] **Phase 4**: Capstone C1 (`apps/01-shop-app`) core — Days 38–40
 - [x] **Phase 5**: Days 41–45 + `backend/mock-api`
 - [x] **Phase 6**: Days 46–50 + Hind Siliguri font + `en`/`bn` l10n + dark mode + accessibility
-- [ ] **Phase 7**: Capstone C4 (`apps/04-hisab-khata`) + expanded tests + `docs/decisions.md` + DoD Audit #1
+- [x] **Phase 7**: Capstone C4 (`apps/04-hisab-khata`) + expanded tests + `docs/decisions.md` + DoD Audit #1
 - [ ] **Phase 8**: GitHub Actions workflows (`ci.yml`, `pages.yml`, `release.yml`) + final `README.md` + `scripts/verify.sh` + Web/target build + DoD Audit #2
 - [ ] **Phase 9**: Final `PROGRESS.md` + `v1.0.0` local tag + `../flutter-mobile-app-50-days-with-git.zip` & `../flutter-mobile-app-50-days-clean.zip`
 
@@ -46,7 +46,7 @@
 - [x] **C1** (`apps/01-shop-app` — Dokan, >= 20 tests; 20 passed)
 - [x] **C2** (`apps/02-news-reader` — Khobor, >= 8 tests; 10 passed)
 - [x] **C3** (`apps/03-weather-bd` — Abohawa BD, >= 8 tests; 10 passed)
-- [ ] **C4** (`apps/04-hisab-khata` — Hisab Khata, >= 10 tests)
+- [x] **C4** (`apps/04-hisab-khata` — Hisab Khata, >= 10 tests; 11 passed)
 - [x] **Backend** (`backend/mock-api` — Express + JSON store + `npm test`)
 
 ---
@@ -83,3 +83,6 @@
 | 5 | `flutter analyze && flutter test -j 1` (`apps/01-shop-app`, Day 43 initial) | Fail (exit 1) | Caught 2 `prefer_initializing_formals` info lints in `ProductsProvider`; fixed immediately |
 | 5 | `flutter analyze && flutter test -j 1` (`apps/01-shop-app`, Days 41–45) | **PASS (exit 0)** | **11/11 tests passed**, 0 analyzer issues; tagged `shop-day-41`..`shop-day-45` |
 | 6 | `flutter gen-l10n && flutter analyze --no-pub && flutter test --no-pub -j 1` (`apps/01-shop-app`, Days 46–49) | **PASS (exit 0)** | **20/20 tests passed**, 0 analyzer issues; tagged `shop-day-46`..`shop-day-49`; `en`/`bn` l10n, Hind Siliguri OFL, dark mode verified |
+| 7 | `flutter gen-l10n && flutter analyze --no-pub && flutter test --no-pub -j 1` (`apps/04-hisab-khata`) | **PASS (exit 0)** | **11/11 tests passed**, 0 analyzer issues (`CustomPaint` 7-day chart, `en`/`bn`, dark mode, `shared_preferences`) |
+| 7 | `./scripts/verify.sh` (Phase 7 full run, `TMPDIR=/var/tmp/ftmp`) | Timeout (300s) | Reached 28/32 (`day-26`) at 300s limit; re-run with 600s timeout |
+| 7 | `./scripts/verify.sh` (Phase 7 full run, 600s timeout) | **PASS (exit 0)** | **32/32 passed** (C0–C4 + 26 lesson demos + `backend/mock-api`), 0 issues |

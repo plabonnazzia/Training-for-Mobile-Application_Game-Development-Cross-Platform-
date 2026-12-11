@@ -20,20 +20,20 @@ Support service: `backend/mock-api` (Node + Express) supporting C1 (`apps/01-sho
 
 | DoD Criterion | C0 (`DartKit`) | C1 (`Dokan`) | C2 (`Khobor`) | C3 (`Abohawa BD`) | C4 (`Hisab Khata`) |
 |---|---|---|---|---|---|
-| 1. Complete README (Purpose, Origin, Features, Days, Run, Architecture, Limitations, Screenshots, Case Study) | [x] | [x] | [x] | [x] | [ ] |
-| 2. Runs with NO API keys (bundled sample data) + `.env.example` present (no `.env`) | [x] | [x] | [x] | [x] | [ ] |
-| 3. Analyzer clean (`dart analyze` / `flutter analyze` with `lints` / `flutter_lints`) | [x] | [x] | [x] | [x] | [ ] |
-| 4. Minimum tests passing (C0 >= 12, C1 >= 20, C2 >= 8, C3 >= 8, C4 >= 10) | [x] | [x] | [x] | [x] | [ ] |
-| 5. No live network in unit/widget tests (fakes / `MockClient`) | [x] | [x] | [x] | [x] | [ ] |
+| 1. Complete README (Purpose, Origin, Features, Days, Run, Architecture, Limitations, Screenshots, Case Study) | [x] | [x] | [x] | [x] | [x] |
+| 2. Runs with NO API keys (bundled sample data) + `.env.example` present (no `.env`) | [x] | [x] | [x] | [x] | [x] |
+| 3. Analyzer clean (`dart analyze` / `flutter analyze` with `lints` / `flutter_lints`) | [x] | [x] | [x] | [x] | [x] |
+| 4. Minimum tests passing (C0 >= 12, C1 >= 20, C2 >= 8, C3 >= 8, C4 >= 10) | [x] | [x] | [x] | [x] | [x] |
+| 5. No live network in unit/widget tests (fakes / `MockClient`) | [x] | [x] | [x] | [x] | [x] |
 | 6. Covered by `scripts/verify.sh` and CI workflow | [ ] | [ ] | [ ] | [ ] | [ ] |
-| 7. Screenshots listed in `screenshots/README.md` (no fake images) | [x] | [x] | [x] | [x] | [ ] |
-| 8. Accessibility basics (`Semantics` labels on icon buttons, >=48dp tap targets; N/A for CLI C0) | N/A | [x] | [x] | [x] | [ ] |
-| 9. Listed in root `README.md` apps table and `docs/curriculum-map.md` | [x] | [x] | [x] | [x] | [ ] |
+| 7. Screenshots listed in `screenshots/README.md` (no fake images) | [x] | [x] | [x] | [x] | [x] |
+| 8. Accessibility basics (`Semantics` labels on icon buttons, >=48dp tap targets; N/A for CLI C0) | N/A | [x] | [x] | [x] | [x] |
+| 9. Listed in root `README.md` apps table and `docs/curriculum-map.md` | [x] | [x] | [x] | [x] | [x] |
 
 ---
 
 ## Audit Log
 
 - **Phase 1 (Scaffold)**: Tracker created; no capstone applications built yet.
-- **Audit #1 (Planned Phase 7)**: Initial verification after C4 and expanded C1 tests.
-- **Audit #2 (Planned Phase 8)**: Final pre-packaging audit after `scripts/verify.sh` and `flutter build web`.
+- **Audit #1 (Phase 7)**: All 5 capstones (`C0` 14 tests, `C1` 20 tests, `C2` 10 tests, `C3` 10 tests, `C4` 11 tests) and `backend/mock-api` (1 smoke test) implemented and verified offline with 0 analyzer issues; CI workflow (#6) and final README update pending Phase 8.
+- **Audit #2 (Planned Phase 8)**: Final pre-packaging audit after `scripts/verify.sh`, CI workflows, and `flutter build web`.

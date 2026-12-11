@@ -46,4 +46,9 @@ This document captures key technical decisions, trade-offs, and package compatib
 - **Decision**: Separated `OrderRepository` (`lib/repositories/order_repository.dart`) from `ProductRepository` and `AuthRepository`.
 - **Consequence**: Keeps each repository small, single-purpose, and independently mockable in provider and widget tests.
 
+## ADR-008: Custom `CustomPaint` Chart in C4 (`apps/04-hisab-khata`)
+- **Context**: C4 requires a 7-day bar chart summarizing daily income vs expenses.
+- **Decision**: Implemented `WeeklyBarChart` using Flutter's built-in `CustomPaint` / `CustomPainter` instead of adding a third-party charting dependency.
+- **Consequence**: Zero external chart package maintenance, crisp rendering on all platforms, and direct practice of Flutter canvas coordinates.
+
 *(Additional packages, if any are introduced in later phases, will be logged here with a one-line justification.)*

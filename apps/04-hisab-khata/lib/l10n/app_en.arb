@@ -1,0 +1,16 @@
+{
+  "@@locale": "en",
+  "appTitle": "Hisab Khata",
+  "netBalance": "Net Balance",
+  "income": "Income",
+  "expense": "Expense",
+  "addEntry": "Add Transaction",
+  "summaryTitle": "7-Day Summary",
+  "titleLabel": "Title",
+  "amountLabel": "Amount (BDT)",
+  "categoryLabel": "Category",
+  "saveEntry": "Save Entry",
+  "allFilter": "All",
+  "noEntries": "No transactions recorded yet.",
+  "categoryBreakdown": "Category Breakdown"
+}

@@ -1,0 +1,16 @@
+{
+  "@@locale": "bn",
+  "appTitle": "হিসাব খাতা",
+  "netBalance": "নিট ব্যালেন্স",
+  "income": "আয়",
+  "expense": "ব্যয়",
+  "addEntry": "নতুন হিসাব",
+  "summaryTitle": "৭ দিনের সারসংক্ষেপ",
+  "titleLabel": "বিবরণ",
+  "amountLabel": "পরিমাণ (টাকা)",
+  "categoryLabel": "খাত",
+  "saveEntry": "সংরক্ষণ করুন",
+  "allFilter": "সব",
+  "noEntries": "এখনও কোনো লেনদেন নেই।",
+  "categoryBreakdown": "খাতভিত্তিক হিসাব"
+}

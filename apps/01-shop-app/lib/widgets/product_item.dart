@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../models/product.dart';
+import '../providers/cart_provider.dart';
 import '../providers/products_provider.dart';
 import '../screens/product_detail_screen.dart';
 import '../utils/currency_formatter.dart';
@@ -13,6 +14,7 @@ class ProductItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final product = Provider.of<Product>(context, listen: false);
     final productsProvider = context.read<ProductsProvider>();
+    final cartProvider = context.read<CartProvider>();
     final colorScheme = Theme.of(context).colorScheme;
 
     return ClipRRect(
@@ -53,6 +55,25 @@ class ProductItem extends StatelessWidget {
               ),
               title: Text(product.title),
               subtitle: Text(CurrencyFormatter.formatBdt(product.price)),
+              trailing: Semantics(
+                label: 'Add ${product.title} to cart',
+                button: true,
+                child: IconButton(
+                  constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                  tooltip: 'Add to cart',
+                  icon: const Icon(
+                    Icons.add_shopping_cart,
+                    color: Colors.white,
+                  ),
+                  onPressed: () {
+                    cartProvider.addItem(
+                      productId: product.id,
+                      title: product.title,
+                      price: product.price,
+                    );
+                  },
+                ),
+              ),
             ),
             child: Image.network(
               product.imageUrl,

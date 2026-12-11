@@ -1,6 +1,11 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
+import '../providers/cart_provider.dart';
+import '../widgets/app_drawer.dart';
+import '../widgets/cart_badge.dart';
 import '../widgets/products_grid.dart';
+import 'cart_screen.dart';
 
 enum FilterOption { favorites, all }
 
@@ -43,8 +48,27 @@ class _ProductsOverviewScreenState extends State<ProductsOverviewScreen> {
               ],
             ),
           ),
+          Consumer<CartProvider>(
+            builder: (_, cart, ch) => CartBadge(
+              value: cart.totalQuantity,
+              child: ch!,
+            ),
+            child: Semantics(
+              label: 'Open shopping cart',
+              button: true,
+              child: IconButton(
+                constraints: const BoxConstraints(minWidth: 48, minHeight: 48),
+                tooltip: 'Open cart',
+                icon: const Icon(Icons.shopping_cart_outlined),
+                onPressed: () {
+                  Navigator.of(context).pushNamed(CartScreen.routeName);
+                },
+              ),
+            ),
+          ),
         ],
       ),
+      drawer: const AppDrawer(),
       body: ProductsGrid(showFavoritesOnly: _showOnlyFavorites),
     );
   }

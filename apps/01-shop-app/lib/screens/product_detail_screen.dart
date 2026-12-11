@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../providers/cart_provider.dart';
 import '../providers/products_provider.dart';
 import '../utils/currency_formatter.dart';
 
@@ -53,6 +54,28 @@ class ProductDetailScreen extends StatelessWidget {
               Text(
                 product.description,
                 style: Theme.of(context).textTheme.bodyLarge,
+              ),
+              const SizedBox(height: 20),
+              SizedBox(
+                height: 48,
+                child: FilledButton.icon(
+                  onPressed: () {
+                    context.read<CartProvider>().addItem(
+                          productId: product.id,
+                          title: product.title,
+                          price: product.price,
+                        );
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(
+                        SnackBar(
+                          content: Text('${product.title} added to cart'),
+                        ),
+                      );
+                  },
+                  icon: const Icon(Icons.add_shopping_cart),
+                  label: const Text('Add to Cart'),
+                ),
               ),
             ],
           ),

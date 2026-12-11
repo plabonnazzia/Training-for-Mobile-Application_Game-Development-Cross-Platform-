@@ -54,4 +54,21 @@ class ProductsProvider extends ChangeNotifier {
     product.setFavoriteLocal(!product.isFavorite);
     notifyListeners();
   }
+
+  void addProductLocal(Product product) {
+    _items.add(product);
+    notifyListeners();
+  }
+
+  void updateProductLocal(String id, Product updated) {
+    final idx = _items.indexWhere((p) => p.id == id);
+    if (idx == -1) return;
+    _items[idx] = updated.copyWith(isFavorite: _items[idx].isFavorite);
+    notifyListeners();
+  }
+
+  void deleteProductLocal(String id) {
+    _items.removeWhere((p) => p.id == id);
+    notifyListeners();
+  }
 }

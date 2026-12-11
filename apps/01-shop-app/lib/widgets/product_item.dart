@@ -71,6 +71,20 @@ class ProductItem extends StatelessWidget {
                       title: product.title,
                       price: product.price,
                     );
+                    ScaffoldMessenger.of(context)
+                      ..hideCurrentSnackBar()
+                      ..showSnackBar(
+                        SnackBar(
+                          content: Text('Added ${product.title} to cart'),
+                          duration: const Duration(seconds: 2),
+                          action: SnackBarAction(
+                            label: 'UNDO',
+                            onPressed: () {
+                              cartProvider.removeSingleItem(product.id);
+                            },
+                          ),
+                        ),
+                      );
                   },
                 ),
               ),

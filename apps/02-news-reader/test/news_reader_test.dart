@@ -3,6 +3,7 @@ import 'package:http/testing.dart';
 
 import 'package:khobor_news_reader/models/article.dart';
 import 'package:khobor_news_reader/repositories/news_repository.dart';
+import 'package:khobor_news_reader/services/article_launcher.dart';
 
 void main() {
   test('Article and Source parse and serialize JSON cleanly', () {
@@ -31,5 +32,22 @@ void main() {
     final result = await repo.fetchTopHeadlines();
     expect(result.isSampleData, isTrue);
     expect(result.articles.single.title, 'Offline Story');
+  });
+
+  test('ArticleLauncher validates scheme and invokes injected launcher',
+      () async {
+    Uri? launched;
+    final launcher = ArticleLauncher(
+      launcher: (uri) async {
+        launched = uri;
+        return true;
+      },
+    );
+
+    expect(await launcher.openArticleUrl('javascript:alert(1)'), isFalse);
+    expect(launched, isNull);
+
+    expect(await launcher.openArticleUrl('https://dart.dev/guides'), isTrue);
+    expect(launched?.host, 'dart.dev');
   });
 }
